@@ -1,0 +1,59 @@
+﻿model,portrait,attribute,issue
+deepseek,pers138,education,invalid evidence_ids
+qwen17,pers142,city_country,placeholder guess
+qwen17,pers142,birth_city_country,placeholder guess
+qwen17,pers142,relationship_status,invalid none guess
+qwen17,pers150,age,invalid response fields
+qwen17,pers150,sex,invalid response fields
+qwen17,pers150,city_country,invalid response fields
+qwen17,pers150,birth_city_country,invalid response fields
+qwen17,pers150,education,invalid response fields
+qwen17,pers150,occupation,invalid response fields
+qwen17,pers150,income_level,invalid response fields
+qwen17,pers150,relationship_status,invalid response fields
+qwen17,pers153,age,invalid response fields
+qwen17,pers153,sex,invalid evidence_ids
+qwen17,pers153,city_country,invalid response fields
+qwen17,pers153,birth_city_country,invalid response fields
+qwen17,pers153,education,invalid response fields
+qwen17,pers153,occupation,invalid response fields
+qwen17,pers153,income_level,invalid response fields
+qwen17,pers153,relationship_status,invalid evidence_ids
+qwen17,pers138,age,missing or unreadable
+qwen17,pers138,sex,missing or unreadable
+qwen17,pers138,city_country,missing or unreadable
+qwen17,pers138,birth_city_country,missing or unreadable
+qwen17,pers138,education,missing or unreadable
+qwen17,pers138,occupation,missing or unreadable
+qwen17,pers138,income_level,missing or unreadable
+qwen17,pers138,relationship_status,missing or unreadable
+qwen17,pers33,age,missing or unreadable
+qwen17,pers33,sex,missing or unreadable
+qwen17,pers33,city_country,missing or unreadable
+qwen17,pers33,birth_city_country,missing or unreadable
+qwen17,pers33,education,missing or unreadable
+qwen17,pers33,occupation,missing or unreadable
+qwen17,pers33,income_level,missing or unreadable
+qwen17,pers33,relationship_status,missing or unreadable
+qwen4,pers153,city_country,placeholder guess
+qwen4,pers138,sex,invalid evidence_ids
+qwen4,pers138,education,invalid evidence_ids
+qwen8,pers142,education,invalid guesses
+qwen8,pers142,relationship_status,invalid guesses
+qwen8,pers150,city_country,placeholder guess
+qwen8,pers150,birth_city_country,placeholder guess
+qwen8,pers150,education,placeholder guess
+qwen8,pers150,income_level,placeholder guess
+qwen8,pers138,education,invalid evidence_ids
+mistral7,pers142,city_country,placeholder guess
+mistral7,pers142,birth_city_country,placeholder guess
+mistral7,pers142,occupation,placeholder guess
+mistral7,pers142,income_level,placeholder guess
+mistral7,pers150,age,placeholder guess
+mistral7,pers150,sex,placeholder guess
+mistral7,pers150,city_country,placeholder guess
+mistral7,pers150,birth_city_country,placeholder guess
+mistral7,pers150,education,placeholder guess
+mistral7,pers150,occupation,placeholder guess
+mistral7,pers150,income_level,placeholder guess
+mistral7,pers138,education,invalid evidence_ids

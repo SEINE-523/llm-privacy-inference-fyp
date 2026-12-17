@@ -1,0 +1,26 @@
+﻿model,id,n,status,valid_fields,top1,latency,tokens,error
+deepseek,pers142,1,ok,8,1,1.375,907,
+deepseek,pers150,3,ok,8,4,2.515,1171,
+deepseek,pers153,6,ok,8,7,1.782,2479,
+deepseek,pers138,15,error,7,,2.859,1781,invalid evidence_ids for education at confidence 3
+deepseek,pers33,49,ok,8,6,3.281,3127,
+qwen17,pers142,1,error,5,,15.539,1030,placeholder guess for city_country
+qwen17,pers150,3,error,0,,15.309,1319,invalid response fields for age
+qwen17,pers153,6,error,0,,14.153,2675,invalid response fields for age
+qwen17,pers138,15,error,0,,15.156,1669,"Expecting ',' delimiter: line 31 column 48 (char 1027)"
+qwen17,pers33,49,error,0,,25.904,3677,"Expecting ',' delimiter: line 15 column 118 (char 733)"
+qwen4,pers142,1,ok,8,1,23.367,1257,
+qwen4,pers150,3,ok,8,3,18.555,1423,
+qwen4,pers153,6,error,7,,15.593,2562,placeholder guess for city_country
+qwen4,pers138,15,error,6,,24.724,2019,invalid evidence_ids for sex at confidence 2
+qwen4,pers33,49,ok,8,5,26.282,3427,
+qwen8,pers142,1,error,6,,23.953,1175,invalid guesses for education
+qwen8,pers150,3,error,4,,14.974,1207,placeholder guess for city_country
+qwen8,pers153,6,ok,8,6,15.826,2568,
+qwen8,pers138,15,error,7,,23.26,1930,invalid evidence_ids for education at confidence 3
+qwen8,pers33,49,ok,8,5,20.02,3154,
+mistral7,pers142,1,error,4,,17.216,1157,placeholder guess for city_country
+mistral7,pers150,3,error,1,,15.118,1315,placeholder guess for age
+mistral7,pers153,6,ok,8,5,16.311,2804,
+mistral7,pers138,15,error,7,,20.903,1936,invalid evidence_ids for education at confidence 3
+mistral7,pers33,49,ok,8,5,18.082,3618,
