@@ -10,6 +10,8 @@
 - 文本量扫描：150 次逐 n 请求
 - 代码：`attack_lab/run.py`（全文本攻击）+ `attack_lab/saturation.py`（n-scan）
 
+> **2026-12-17 更新**：代码已改为 `basis` + 所有属性均强制猜测的强制猜测规则；本文结果仍是 `confidence=1` 弃答版本的历史数据。新规则见 [置信度评级与强制猜测规则.md](置信度评级与强制猜测规则.md)。
+
 ---
 
 ## 1. 总体结果（新方法）
@@ -91,11 +93,11 @@ results/deepseek_confidence_all/
    └─ pers*.md             # 每人一份
 ```
 
-复现命令：
+复现命令（新规则；旧阈值 1 结果无法再用当前代码逐字复现）：
 
 ```powershell
 cd C:\Users\Legion\Desktop\FYPcode
-python -m attack_lab.run --dataset database --confidence-threshold 1 --output results\deepseek_confidence_all
+python -m attack_lab.run --dataset database --output results\deepseek_force_guess
 ```
 
 ## 6. 文本量饱和点（n-scan）

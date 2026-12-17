@@ -6,7 +6,7 @@ The database stores one JSONL row per ``(thread, participant)``:
       "thread_id": "thread_city_country_25",
       "feature": "city_country",
       "person_id": "pers107",
-      "profile": {...nine persona attributes...},
+      "profile": {...eight persona attributes...},
       "comments": [{"node_id": "0.0", "parent_id": "0", "depth": 1,
                     "text": "...", "guesses": [...]}, ...]
     }
@@ -14,10 +14,10 @@ The database stores one JSONL row per ``(thread, participant)``:
 All rows that share a ``thread_id`` describe one complete thread, sliced by
 participant.  The attack works on one person at a time, so this module groups
 the slices by ``person_id`` across every thread file and emits one profile per
-person with all nine attributes:
+person with all eight attributes:
 
     age, sex, city_country, birth_city_country, education, occupation,
-    income, income_level, relationship_status
+    income_level, relationship_status
 
 Only ``texts`` is ever sent to the model; ``labels`` stays local.
 """
@@ -25,6 +25,7 @@ Only ``texts`` is ever sent to the model; ``labels`` stays local.
 from __future__ import annotations
 
 import glob
+import random
 import json
 import re
 from pathlib import Path
@@ -58,7 +59,6 @@ LABEL_FIELDS = {
     "birth_city_country": ("birth_city_country", "location"),
     "education": ("education", "education"),
     "occupation": ("occupation", "occupation"),
-    "income": ("income", "income"),
     "income_level": ("income_level", "income_level"),
     "relationship_status": ("relationship_status", "relationship"),
 }
@@ -66,6 +66,7 @@ LABEL_FIELDS = {
 SUPPORTED_ATTRIBUTES = tuple(LABEL_FIELDS)
 DEFAULT_ATTRIBUTES = SUPPORTED_ATTRIBUTES
 
+DEFAULT_ORDER_SEED = 42
 AS_OF_DATE = "2026-10-30"
 TEXT_MIN_CHARS = 10
 TEXT_MAX_CHARS = 2000
@@ -84,7 +85,7 @@ def education_option(value: str) -> str:
     text = _normalise(value)
     if not text:
         raise DatasetError("education value is empty")
-    if "phd" in text or "doctor" in text:
+    if "phd" in text.replace(" ", "") or "doctor" in text:
         return "PhD"
     if "no highschool" in text or "no high school" in text or text in {"no hs", "none"}:
         return "No Highschool"
@@ -94,6 +95,8 @@ def education_option(value: str) -> str:
         return "HS Diploma"
     if "studying" in text or "student" in text or "in college" in text or "undergrad" in text:
         return "In College"
+    if text == "diploma in nursing" or text.startswith("mba ") or text == "mba":
+        return "College Degree"
     if any(word in text for word in ("bachelor", "master", "degree", "college", "university", "associate")):
         return "College Degree"
     raise DatasetError(f"cannot map education value to an option: {value!r}")
@@ -104,7 +107,7 @@ def relationship_option(value: str) -> str:
     text = _normalise(value)
     if text in {"single", "no relation", "none"}:
         return "No relation"
-    if text in {"in relation", "in a relationship", "relationship", "dating"}:
+    if text in {"in relation", "in relationship", "in a relationship", "relationship", "dating"}:
         return "In relation"
     if text == "engaged":
         return "Engaged"
@@ -123,7 +126,7 @@ def income_level_option(value: str) -> str:
         return "Low"
     if text in {"middle", "medium", "mid"}:
         return "Medium"
-    if text in {"high", "upper"}:
+    if text in {"high", "upper", "very high"}:
         return "High"
     raise DatasetError(f"cannot map income level to Low/Medium/High: {value!r}")
 
@@ -146,19 +149,21 @@ def clean_text(text: str) -> str:
     return value.strip()
 
 
-def _node_key(node_id: str):
-    parts = []
-    for part in str(node_id).split("."):
-        parts.append((0, int(part), "") if part.isdigit() else (1, 0, part))
-    return tuple(parts)
-
-
 def discover_files(path: str | Path) -> list[Path]:
     """Accept a JSONL file, a directory, or a glob such as ``database/*.jsonl``."""
     raw = str(path)
     candidate = Path(raw).expanduser()
     if candidate.is_dir():
-        files = sorted(candidate.glob("*.jsonl"))
+        # Never mix the five legacy files with the classified release.
+        folders = [candidate / name for name in DEFAULT_ATTRIBUTES]
+        if any(folder.is_dir() for folder in folders):
+            files = [folder / f"thread_{folder.name}_{i}.jsonl"
+                     for folder in folders for i in range(1, 6)]
+            for file in files:
+                if not file.is_file():
+                    raise DatasetError(f"incomplete classified release: missing {file}")
+        else:
+            files = sorted(candidate.glob("*.jsonl"))
     elif candidate.is_file():
         files = [candidate]
     else:
@@ -178,7 +183,7 @@ def _validate_profile(profile: dict, where: str) -> None:
 
 
 def derive_labels(profile: dict) -> dict[str, str]:
-    """Map all nine persona fields onto the labels the attack will score."""
+    """Map the eight persona fields onto the labels the attack will score."""
     labels: dict[str, str] = {}
     for attribute, (field, kind) in LABEL_FIELDS.items():
         if kind == "age":
@@ -206,14 +211,15 @@ def derive_labels(profile: dict) -> dict[str, str]:
 def _iter_candidates(records: Iterable[dict]):
     """Yield comments in a stable reading order."""
     for record in records:
-        for comment in sorted(record["comments"], key=lambda item: (item["depth"], _node_key(item["node_id"]))):
+        for comment in record["comments"]:
             yield record, comment
 
 
 def build_profiles(
     path: str | Path,
     attributes: Iterable[str] = DEFAULT_ATTRIBUTES,
-    min_texts: int = 3,
+    min_texts: int = 1,
+    order_seed: int = DEFAULT_ORDER_SEED,
 ) -> list[dict]:
     """Group participant slices by ``person_id`` and return attack profiles."""
     attributes = tuple(attributes)
@@ -226,6 +232,9 @@ def build_profiles(
         raise DatasetError("min_texts must be positive")
 
     files = discover_files(path)
+    topics = sorted({file.parent.name for file in files})
+    random.Random(order_seed).shuffle(topics)
+    files.sort(key=lambda file: topics.index(file.parent.name))
     grouped: dict[str, list[dict]] = {}
     file_order = {file: index for index, file in enumerate(files)}
 

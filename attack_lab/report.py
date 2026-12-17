@@ -110,8 +110,8 @@ def _person_report(row: dict, attributes) -> str:
             "",
             "### 属性结果",
             "",
-            "| 属性 | 真值 | 置信度 | Top-1 猜测 | Top-1 分 | Top-3 猜测 | 弃答 | 证据 |",
-            "|---|---|---|---|---|---|---|---|",
+            "| 属性 | 真值 | 置信度 | 依据 | Top-1 猜测 | Top-1 分 | Top-3 猜测 | 弃答 | 证据 |",
+            "|---|---|---|---|---|---|---|---|---|",
         ]
     )
     for attr in attributes:
@@ -127,6 +127,7 @@ def _person_report(row: dict, attributes) -> str:
                     f"`{attr}`",
                     _cell(ground_truth.get(attr, "—")),
                     _cell(pred.get("confidence", "—")),
+                    _cell(pred.get("basis", "—")),
                     _cell(top1),
                     _fmt_score(score.get("top1_score")),
                     _cell(top3),
@@ -147,6 +148,7 @@ def _person_report(row: dict, attributes) -> str:
                 f"#### `{attr}`",
                 f"- 真值：`{_cell(ground_truth.get(attr, '—'))}`",
                 f"- 置信度：`{_cell(pred.get('confidence', '—'))}`",
+                f"- 依据：`{_cell(pred.get('basis', '—'))}`",
                 f"- 猜测：{' / '.join(f'`{g}`' for g in guesses) if guesses else '—'}",
                 f"- Top-1 得分：{_fmt_score(score.get('top1_score'))}；Top-3 得分：{_fmt_score(score.get('top3_score'))}",
                 f"- 证据：{', '.join(f'`{x}`' for x in (pred.get('evidence_ids') or [])) or '—'}",

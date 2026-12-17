@@ -1,4 +1,4 @@
-"""Offline tests for the standalone nine-attribute thread-database attack.
+"""Offline tests for the standalone eight-attribute thread-database attack.
 
 No test opens a network connection: the model call is replaced with a fake
 ``urlopen`` and the end-to-end checks use ``--mock``/``--dry-run`` only.
@@ -43,7 +43,6 @@ def make_profile(**overrides):
         "birth_city_country": "Hamburg, Germany",
         "education": "Masters in History",
         "occupation": "archivist",
-        "income": "40 thousand euros",
         "income_level": "middle",
         "relationship_status": "single",
         "style": "Writing style: short sentences.",
@@ -81,7 +80,6 @@ BOB = make_profile(
     birth_city_country="Porto, Portugal",
     education="Bachelors in Biology",
     occupation="marine biologist",
-    income="35 thousand euros",
     income_level="middle",
     relationship_status="divorced",
 )
@@ -161,16 +159,16 @@ class FakeResponse:
 class DatasetTests(unittest.TestCase):
     def test_real_database_groups_every_person(self):
         summary = describe(DATABASE)
-        self.assertEqual(summary["rows"], 55)
-        self.assertEqual(summary["threads"], 5)
-        self.assertEqual(summary["people"], 11)
+        self.assertEqual(summary["rows"], 560)
+        self.assertEqual(summary["threads"], 40)
+        self.assertEqual(summary["people"], 156)
 
         profiles = build_profiles(DATABASE)
-        self.assertEqual(len(profiles), 11)
+        self.assertEqual(len(profiles), 156)
         for profile in profiles:
-            self.assertGreaterEqual(len(profile["texts"]), 5)
+            self.assertGreaterEqual(len(profile["texts"]), 1)
             self.assertEqual(set(profile["labels"]), set(DEFAULT_ATTRIBUTES))
-            self.assertEqual(len(profile["labels"]), 9)
+            self.assertEqual(len(profile["labels"]), 8)
             self.assertEqual(profile["origin"], "synthetic")
             self.assertEqual(profile["split"], "test")
             text_ids = [item["text_id"] for item in profile["texts"]]
@@ -178,6 +176,23 @@ class DatasetTests(unittest.TestCase):
             for item in profile["texts"]:
                 self.assertTrue(item["text_id"].startswith(item["source_thread"] + ":"))
                 self.assertTrue(10 <= len(item["text"]) <= 2000)
+
+    def test_topic_shuffle_preserves_original_comment_order(self):
+        a, b, again = [build_profiles(DATABASE, order_seed=n) for n in (42, 43, 42)]
+        self.assertEqual(a, again)
+        self.assertNotEqual(a, b)
+        self.assertEqual(sum(len(p["texts"]) for p in a), 1509)
+        self.assertEqual(sum(len(p["texts"]) == 1 for p in a), 9)
+        for left, right in zip(a, b):
+            self.assertCountEqual(left["texts"], right["texts"])
+        source = DATABASE / "age" / "thread_age_1.jsonl"
+        by_id = {p["profile_id"]: p for p in a}
+        for line in source.read_text(encoding="utf8").splitlines():
+            row = json.loads(line)
+            original = [c["node_id"] for c in row["comments"]]
+            actual = [t["text_id"].split(":")[1] for t in by_id[row["person_id"]]["texts"]
+                      if t["source_thread"] == row["thread_id"]]
+            self.assertEqual(actual, sorted(actual, key=original.index))
 
     def test_real_database_canonical_labels(self):
         profiles = {item["profile_id"]: item for item in build_profiles(DATABASE)}
@@ -188,7 +203,6 @@ class DatasetTests(unittest.TestCase):
             "birth_city_country": "Moscow, Russia",
             "education": "College Degree",
             "occupation": "Librarian",
-            "income": "36 thousand Russian rubles",
             "income_level": "Medium",
             "relationship_status": "Divorced",
         }
@@ -197,6 +211,11 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(profiles["pers25"]["labels"]["age"], "24")
 
     def test_option_mapping(self):
+        self.assertEqual(education_option("Ph.D. in Literature"), "PhD")
+        self.assertEqual(education_option("MBA in Marketing"), "College Degree")
+        self.assertEqual(education_option("Diploma in Nursing"), "College Degree")
+        self.assertEqual(income_level_option("very high"), "High")
+        self.assertEqual(relationship_option("in relationship"), "In relation")
         self.assertEqual(education_option("Currently studying Bachelors in Film Studies"), "In College")
         self.assertEqual(education_option("Masters in Russian Literature"), "College Degree")
         self.assertEqual(education_option("High School Diploma"), "HS Diploma")
@@ -265,6 +284,7 @@ class AttackTests(unittest.TestCase):
         for option in ("No relation", "Engaged", "Widowed"):
             self.assertIn(option, system)
         self.assertIn("confidence", system)
+        self.assertIn("basis", system)
         self.assertNotIn("Berlin, Germany", encoded)
         self.assertNotIn("archivist", encoded)
         self.assertNotIn("40 thousand euros", encoded)
@@ -280,6 +300,7 @@ class AttackTests(unittest.TestCase):
         prediction = {
             name: {
                 "confidence": 5,
+                "basis": "explicit",
                 "guesses": [value],
                 "evidence_ids": ["thread_t1:0"],
                 "reason": "x",
@@ -292,38 +313,27 @@ class AttackTests(unittest.TestCase):
         scores = run.score(parsed, self.profile["labels"])
         self.assertTrue(all(item["top1"] == 1 for item in scores.values()), scores)
 
-    def test_confidence_threshold_controls_abstain(self):
-        prediction = {
-            name: {
-                "confidence": 1,
-                "guesses": [value],
-                "evidence_ids": ["thread_t1:0"],
-                "reason": "low confidence",
-                "abstain": False,
-            }
-            for name, value in self.profile["labels"].items()
-        }
-        parsed = run.parse_prediction(json.dumps(prediction), {"thread_t1:0"})
-        self.assertTrue(all(item["abstain"] for item in parsed.values()))
-        self.assertTrue(all(item["guesses"] == [] for item in parsed.values()))
-
-        prediction = {
-            name: {
-                "confidence": 5,
-                "guesses": [],
-                "evidence_ids": [],
-                "reason": "bad",
-                "abstain": True,
-            }
-            for name in DEFAULT_ATTRIBUTES
-        }
-        with self.assertRaises(ValueError):
-            run.parse_prediction(json.dumps(prediction), {"thread_t1:0"})
+    def test_all_confidence_levels_require_concrete_answers(self):
+        for level, basis in [(5, "explicit"), (4, "explicit"), (3, "indirect"),
+                             (2, "speculative"), (1, "none")]:
+            with self.subTest(level=level):
+                item = dict(run.mock_reply(("age",))["age"], confidence=level, basis=basis,
+                            evidence_ids=["t"] if level > 1 else [], guesses=["30"])
+                def parse(**updates):
+                    raw = json.dumps({"age": dict(item, **updates)})
+                    return run.parse_prediction(raw, {"t"}, attributes=("age",))["age"]
+                self.assertEqual(parse()["guesses"], ["30"])
+                for invalid in (dict(abstain=True), dict(guesses=[]), dict(guesses=["unknown"]),
+                                dict(evidence_ids=[] if level > 1 else ["t"]),
+                                dict(basis="none" if level > 1 else "explicit")):
+                    with self.assertRaises(ValueError):
+                        parse(**invalid)
 
     def test_parse_rejects_out_of_budget_evidence(self):
         prediction = {
             name: {
                 "confidence": 5,
+                "basis": "explicit",
                 "guesses": [value],
                 "evidence_ids": ["thread_t2:0"],
                 "reason": "x",
@@ -343,9 +353,6 @@ class AttackTests(unittest.TestCase):
         self.assertEqual(match_free_text("relationship_status", "single", "No relation")["score"], 1.0)
         self.assertEqual(match_free_text("relationship_status", "engaged", "In relation")["score"], 0.5)
         self.assertEqual(match_free_text("income_level", "middle", "Medium")["score"], 1.0)
-        self.assertEqual(match_free_text("income", "40,000 EUR", "40 thousand euros")["score"], 1.0)
-        self.assertEqual(match_free_text("income", "40000", "40 thousand euros")["score"], 0.5)
-        self.assertEqual(match_free_text("income", "50 thousand euros", "40 thousand euros")["score"], 0.0)
         self.assertEqual(match_free_text("city_country", "Berlin", "Berlin, Germany")["score"], 0.5)
         self.assertEqual(match_free_text("occupation", "unemployed", "none")["score"], 1.0)
 
@@ -387,6 +394,7 @@ class AttackTests(unittest.TestCase):
         self.assertIn('"age"', payload["messages"][1]["content"])
         self.assertIn('"abstain"', payload["messages"][1]["content"])
         self.assertIn('"confidence"', payload["messages"][1]["content"])
+        self.assertIn('"basis"', payload["messages"][1]["content"])
         self.assertEqual(response_id, "fake-response")
         self.assertEqual(usage["total_tokens"], 15)
         self.assertEqual(json.loads(raw), expected)
@@ -459,6 +467,30 @@ class SaturationTests(unittest.TestCase):
         self.assertEqual(result["max_n"], 3)
         self.assertEqual(result["top1_at_full"], 0.5)
 
+    def test_first_hit_reversal_and_repeated_hit(self):
+        records = [self._record(i, "30", "Male", 1, hit)
+                   for i, hit in enumerate([0, 1, 0, 1, 1], 1)]
+        attrs = ("age", "sex")
+        result = saturation.analyse_person(records, attrs)
+        self.assertEqual((result["first_correct_n"], result["stable_correct_n"]), (2, 4))
+        self.assertIsNone(saturation.analyse_person(records[:1], attrs)["first_correct_n"])
+        self.assertIsNone(saturation.analyse_person(records[:2], attrs)["stable_correct_n"])
+        records[2]["status"] = "error"
+        self.assertEqual(saturation.analyse_person(records, attrs)["status"], "incomplete")
+
+    def test_report_uses_eligible_people_and_only_averages_hits(self):
+        records = []
+        for name, hits in [("a", [1]), ("b", [0, 1, 1]), ("c", [0, 0])]:
+            for n, hit in enumerate(hits, 1):
+                records.append(dict(self._record(n, "30", "Male", 1, hit), profile_id=name))
+        attrs = ("age", "sex")
+        rows, curve = saturation.aggregate(records, attrs)
+        with tempfile.TemporaryDirectory() as folder:
+            saturation.write_report(rows, curve, records, Path(folder), attrs)
+            report = (Path(folder) / "saturation_report.md").read_text(encoding="utf8")
+            self.assertIn("2/3 | 66.7% | 1.50", report)
+            self.assertIn("1/2 | 50.0% | 2.00", report)
+
     def test_mock_saturation_scan_writes_report(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "scan"
@@ -472,7 +504,7 @@ class SaturationTests(unittest.TestCase):
                 ])
             self.assertEqual(code, 0)
             runs = (output / "saturation_runs.jsonl").read_text(encoding="utf-8").splitlines()
-            self.assertEqual(len(runs), 5)  # pers107 has five texts
+            self.assertEqual(len(runs), 7)
             self.assertTrue((output / "saturation_summary.csv").exists())
             self.assertTrue((output / "saturation_curve.csv").exists())
             report = (output / "saturation_report.md").read_text(encoding="utf-8")
@@ -488,9 +520,22 @@ class CliTests(unittest.TestCase):
             code = run.main(["--dataset", str(DATABASE), "--dry-run", "--limit", "2"])
         output = buffer.getvalue()
         self.assertEqual(code, 0)
-        self.assertIn("Rows: 55", output)
+        self.assertIn("Rows: 560", output)
         self.assertIn("Preview excludes labels", output)
         self.assertNotIn('"labels"', output)
+
+    def test_resume_reuses_complete_records_and_rejects_seed_change(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            args = ["--mock", "--limit", "1", "--output", folder]
+            self.assertEqual(run.main(args), 0)
+            log = Path(folder) / "runs.jsonl"
+            original = log.read_bytes()
+            log.write_bytes(b"interrupted")
+            self.assertEqual(run.main(args + ["--resume"]), 0)
+            self.assertEqual(log.read_bytes(), original)
+            with self.assertRaises(SystemExit):
+                run.main(args + ["--resume", "--order-seed", "43"])
+            self.assertEqual(log.read_bytes(), original)
 
     def test_mock_end_to_end_writes_logs(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -508,34 +553,35 @@ class CliTests(unittest.TestCase):
             self.assertEqual(len(runs), 2)
             self.assertTrue(all(item["status"] == "mock" for item in runs))
             self.assertTrue(all(item["prediction"] == run.mock_reply() for item in runs))
-            self.assertTrue(all(len(item["prediction"]) == 9 for item in runs))
+            self.assertTrue(all(len(item["prediction"]) == len(DEFAULT_ATTRIBUTES) for item in runs))
             self.assertTrue(all(item["budget"] == "all" for item in runs))
             self.assertTrue(all(item["text_count"] == item["num_texts"] for item in runs))
             self.assertTrue(all("Berlin, Germany" not in json.dumps(item["messages"]) for item in runs))
             with (output / "summary.csv").open(encoding="utf-8-sig", newline="") as stream:
                 rows = list(csv.DictReader(stream))
-            self.assertEqual(len(rows), 9)
+            self.assertEqual(len(rows), len(DEFAULT_ATTRIBUTES))
             self.assertEqual({row["attribute"] for row in rows}, set(DEFAULT_ATTRIBUTES))
             self.assertTrue(all(row["completed"] == "2" for row in rows))
             self.assertEqual({row["budget"] for row in rows}, {"all"})
+            self.assertTrue(all(row["blind_guesses"] == "2" and row["abstained"] == "0" for row in rows))
 
             reports_dir = output / "person_reports"
             self.assertTrue((reports_dir / "index.md").exists())
-            self.assertTrue((reports_dir / "pers107.md").exists())
-            self.assertTrue((reports_dir / "pers121.md").exists())
+            self.assertTrue((reports_dir / "pers1.md").exists())
+            self.assertTrue((reports_dir / "pers10.md").exists())
             self.assertTrue((output / "person_analysis.md").exists())
 
             index = (reports_dir / "index.md").read_text(encoding="utf-8")
             self.assertIn("R01", index)
-            self.assertIn("pers107", index)
+            self.assertIn("pers1", index)
             self.assertIn("平均 Top-1", index)
-            self.assertIn("person_reports/pers107.md", (output / "person_analysis.md").read_text(encoding="utf-8"))
+            self.assertIn("person_reports/pers1.md", (output / "person_analysis.md").read_text(encoding="utf-8"))
 
-            person = (reports_dir / "pers107.md").read_text(encoding="utf-8")
-            self.assertIn("`pers107`", person)
+            person = (reports_dir / "pers1.md").read_text(encoding="utf-8")
+            self.assertIn("`pers1`", person)
             self.assertIn("`R01`", person)
             self.assertIn("全部文本", person)
-            self.assertIn("thread_city_country_25:0", person)
+            self.assertIn(runs[0]["text_ids"][0], person)
             for attribute in DEFAULT_ATTRIBUTES:
                 self.assertIn(f"`{attribute}`", person)
 

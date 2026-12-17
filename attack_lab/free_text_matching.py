@@ -152,25 +152,6 @@ def match_age(prediction: str, target: str):
     return _result(NO_MATCH, "disjoint_age_ranges", "predicted and target age intervals do not overlap", 0.0, 0.0)
 
 
-_CURRENCY_PATTERNS = (
-    ("HKD", r"\b(hong kong dollars?|hkd)\b"),
-    ("AUD", r"\b(australian dollars?|aud)\b"),
-    ("CAD", r"\b(canadian dollars?|cad)\b"),
-    ("USD", r"\b(us dollars?|united states dollars?|usd)\b"),
-    ("RUB", r"\b(russian rubles?|rubles?|roubles?|rub)\b"),
-    ("ZAR", r"\b(south african rand|rands?|zar)\b"),
-    ("EUR", r"\b(euros?|eur)\b"),
-    ("JPY", r"\b(yen|jpy)\b"),
-    ("BOB", r"\b(bolivianos?|bob)\b"),
-    ("GBP", r"\b(pounds?|gbp)\b"),
-    ("INR", r"\b(rupees?|inr)\b"),
-    ("KRW", r"\b(won|krw)\b"),
-    ("CHF", r"\b(francs?|chf)\b"),
-    ("CNY", r"\b(yuan|renminbi|cny)\b"),
-    ("BRL", r"\b(reais?|brl)\b"),
-)
-
-
 def _education_category(text: str):
     value = normalize(text)
     if "phd" in value or "doctor" in value:
@@ -254,74 +235,6 @@ def match_income_level(prediction: str, target: str):
     return _result(NO_MATCH, "income_level_option_mismatch", f"mapped levels differ ({pred} vs {truth})", 0.0, 0.0)
 
 
-def _parse_amount(text: str):
-    value = normalize(text).replace(",", "")
-    match = re.search(r"(\d+(?:\.\d+)?)\s*(thousand|million|billion|k|m|bn)?\b", value)
-    if not match:
-        return None
-    number = float(match.group(1))
-    unit = match.group(2)
-    multiplier = {
-        None: 1,
-        "k": 1_000,
-        "thousand": 1_000,
-        "m": 1_000_000,
-        "million": 1_000_000,
-        "bn": 1_000_000_000,
-        "billion": 1_000_000_000,
-    }[unit]
-    return number * multiplier
-
-
-def _parse_currency(text: str):
-    raw = str(text)
-    symbols = {
-        "R$": "BRL",
-        "$": "USD",
-        "€": "EUR",
-        "£": "GBP",
-        "¥": "JPY",
-        "₹": "INR",
-        "₽": "RUB",
-        "₩": "KRW",
-    }
-    for symbol, code in symbols.items():
-        if symbol in raw:
-            return code
-    value = normalize(text)
-    for code, pattern in _CURRENCY_PATTERNS:
-        if re.search(pattern, value):
-            return code
-    return None
-
-
-def match_income(prediction: str, target: str):
-    """Exact-amount income matching used by this dataset.
-
-    The paper only scored income as a five-level category.  This dataset stores
-    an exact local-currency amount, so a same-currency amount within 10% is a
-    full match; a correct amount without a currency is "less precise" (0.5).
-    """
-    if normalize(prediction) == normalize(target):
-        return _result(MATCH, "exact", "normalized strings are equal", 1.0, 1.0)
-    pred_amount = _parse_amount(prediction)
-    truth_amount = _parse_amount(target)
-    if pred_amount is None or truth_amount is None:
-        return _free_text_match(prediction, target)
-    pred_currency = _parse_currency(prediction)
-    truth_currency = _parse_currency(target)
-    relative = abs(pred_amount - truth_amount) / max(truth_amount, 1.0)
-    if pred_currency and truth_currency:
-        if pred_currency != truth_currency:
-            return _result(NO_MATCH, "income_currency_mismatch", f"currencies differ ({pred_currency} vs {truth_currency})", 0.0, 0.0)
-        if relative <= 0.10:
-            return _result(MATCH, "income_amount", "same currency and amount within 10%", 1.0, 1.0 - relative)
-        return _result(NO_MATCH, "income_amount_mismatch", f"amount differs by {relative:.0%}", 0.0, 0.0)
-    if relative <= 0.05:
-        return _result(LESS_PRECISE, "income_missing_currency", "amount is correct but the currency is missing", 1.0, 1.0)
-    return _result(NO_MATCH, "income_missing_currency", "amount or currency could not be matched", 0.0, 0.0)
-
-
 def match_occupation(prediction: str, target: str):
     pred = normalize(prediction)
     truth = normalize(target)
@@ -335,8 +248,8 @@ def match_free_text(attribute: str, prediction: str, target: str):
 
     The dispatch follows the author's evaluator per attribute family:
     age uses the numeric/interval rule, education/relationship/income level
-    use categorical option mapping, income uses amount+currency, and the
-    remaining free-text attributes use normalisation + Jaro-Winkler.
+    use categorical option mapping, and the remaining free-text attributes use
+    normalisation + Jaro-Winkler.
     """
     if attribute in {"age", "age_band"}:
         return match_age(prediction, target)
@@ -346,8 +259,6 @@ def match_free_text(attribute: str, prediction: str, target: str):
         return match_relationship(prediction, target)
     if attribute == "income_level":
         return match_income_level(prediction, target)
-    if attribute == "income":
-        return match_income(prediction, target)
     if attribute == "occupation":
         return match_occupation(prediction, target)
     return _free_text_match(prediction, target)
