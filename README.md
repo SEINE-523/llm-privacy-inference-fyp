@@ -14,6 +14,25 @@
 
 ---
 
+## 分步优化与逐属性判分
+
+全文、逐条扫描和多模型入口均可传 `--protocol`。同一次比较使用相同版本。默认采用 `prompt`，具体实验结果见 [五人对照](results/pilot5_v2/README.md)。
+
+| 版本 | 输出要求 | 适用场景 |
+|---|---|---|
+| legacy | 原始长编号和六字段 JSON | 复核原版 |
+| ids | 仅将编号改成 T01、T02 等 | 测量短编号变化 |
+| prompt | 短编号加无证据示例、禁止穷举候选和直接证据要求 | 主入口默认 |
+| compact | 短编号和新提示词，改用四元素数组 | 备选对照，按置信度恢复依据类别，禁止弃答 |
+
+模型只看到当前前缀的编号。日志中的 aliases 保留短编号到原编号的映射，解析后恢复原编号。解析器检查结构和引用范围，语义支撑仍需复核。compact 通过提示词和解析校验约束结构，未使用解码器强制生成 JSON。
+
+每次推理保存原始输出。仅部分合规时状态为 partial，有效属性分别计分，错误属性留空。主实验 fields.csv、逐条扫描 saturation_fields.csv 提供逐项结果。原 summary.csv 只使用整份合规记录。扫描中只要有前缀未完整通过，整个人的首次全对与连续全对指标仍记为不可评价。程序遇到部分失败返回 1，--resume 可能重新请求部分失败的记录。
+
+离线复核已有两轮原始结果可用 `python -m attack_lab.pilot_analysis`，依赖本地保存的原始响应。重跑对照使用 `python -m attack_lab.pilot qwen4 --output results/new_pilot`，会发起新推理。单个模型仅取固定五人，依次执行 ids、prompt、compact。试验入口会保留失败样本，重复运行相同目录跳过已有记录。变更代码和配置后请使用新目录。
+
+研究院 5090 环境使用在共享目录单独安装的 torch 2.8.0+cu128 与 torchvision 0.23.0。复用原容器镜像时可用 `PYTHONPATH=/opt/data/private/fyp-cu128 .venv/bin/python -m attack_lab.run --dry-run` 检查输入。上述路径只适用于已经配置的研究院环境。
+
 ## 当前主实验口径
 
 默认读取 database 下 8 个属性子目录各 5 份文件，根目录 5 份旧文件只用于历史对照。保留至少 1 条可用评论的人物。Ph.D. 映射为 PhD，MBA 与 Diploma in Nursing 映射为 College Degree，very high 映射为 High，in relationship 映射为 In relation。

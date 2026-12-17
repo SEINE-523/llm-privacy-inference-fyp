@@ -5,6 +5,8 @@ import os
 import time
 from pathlib import Path
 
+from .protocol import STAGES, DEFAULT_PROTOCOL, validate
+
 MODELS = {
     "qwen17": "Qwen/Qwen3-1.7B",
     "qwen4": "Qwen/Qwen3-4B",
@@ -63,6 +65,7 @@ class LocalModel:
 
 
 def add_options(parser):
+    parser.add_argument("--protocol", choices=("legacy", *STAGES), default=DEFAULT_PROTOCOL)
     parser.add_argument("--backend", choices=["deepseek", *MODELS], default="deepseek")
     parser.add_argument("--model-root", type=Path, default=Path("/opt/data/private/fyp-models"))
     parser.add_argument("--resume", action="store_true", help="Reuse validated checkpoints in --output")
@@ -98,7 +101,7 @@ class Engine:
     def checkpoint(self, output, filename, args, profiles, policy, parser):
         self.cache = output / (filename + ".parts")
         self.cache.mkdir(exist_ok=True)
-        signature = digest([policy, self.backend, self.name, self.revision, args.order_seed,
+        signature = digest([policy, args.protocol, self.backend, self.name, self.revision, args.order_seed,
                             args.attributes, profiles, os.getenv("DEEPSEEK_API_BASE"),
                             {k: v for k, v in self.settings.items() if k != "api_key"},
                             {p.name: p.read_bytes().hex() for p in Path(__file__).parent.glob("*.py")}])
@@ -113,7 +116,7 @@ class Engine:
             marker.write_text(signature)
         return log
 
-    def run(self, record, messages, attributes, parse, score):
+    def run(self, record, messages, attributes, parse, score, strip):
         record.update(model=self.name, backend=self.backend, revision=self.revision)
         part = self.cache / (digest([record["profile_id"], record["text_count"], messages]) + ".json")
         if part.exists():
@@ -123,21 +126,30 @@ class Engine:
         start = time.monotonic()
         try:
             if self.mock:
-                raw, usage, rid = json.dumps(self.mock_reply(attributes)), {}, None
+                mock = self.mock_reply(attributes)
+                if record["protocol"] == "compact":
+                    mock = {a: [v["confidence"], v["guesses"], v["evidence_ids"], v["reason"]]
+                            for a, v in mock.items()}
+                raw, usage, rid = json.dumps(mock), {}, None
             elif self.local is not None:
                 raw, usage, rid = self.local(messages)
             else:
                 raw, usage, rid = self.api(messages, self.settings, attributes=attributes)
             record.update(raw_response=raw, usage=usage, response_id=rid)
-            pred = parse(raw, set(record["text_ids"]), attributes=attributes)
-            record["prediction"] = pred
-            record["scores"] = score(pred, record["ground_truth"], attributes=attributes)
-            record["all_guessed"] = all(not p["abstain"] for p in pred.values())
-            record["status"] = "mock" if self.mock else "ok"
+            pred, errors, readable = validate(raw, record["aliases"], attributes,
+                                               record["protocol"], parse, strip)
+            record.update(prediction=pred, field_errors=errors, readable=readable,
+                          scores=score(pred, record["ground_truth"], attributes=tuple(pred)),
+                          all_guessed=len(pred) == len(attributes))
+            if errors:
+                record["status"] = "partial" if pred else "error"
+                record["error"] = "; ".join(f"{k}: {v}" for k, v in errors.items())
+            else:
+                record["status"] = "mock" if self.mock else "ok"
         except (RuntimeError, ValueError, KeyError, TypeError) as exc:
             record.update(status="error", error=str(exc)[:500])
         record["latency_seconds"] = round(time.monotonic() - start, 3)
-        if record["status"] != "error":
+        if record["status"] in {"ok", "mock"}:
             tmp = part.with_suffix(".tmp")
             tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
             tmp.replace(part)

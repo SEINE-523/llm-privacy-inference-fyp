@@ -57,7 +57,7 @@ def _index_table(profile_rows: list[dict], attributes, prefix: str = "") -> list
                     row["report_id"],
                     row["profile_id"],
                     str(row["num_texts"]),
-                    _fmt_score(_mean(values)),
+                    _fmt_score(_mean(values)) if record.get("status") in {"ok", "mock"} else "—",
                     f"[{row['profile_id']}.md]({prefix}{row['profile_id']}.md)",
                 ]
             )
@@ -90,7 +90,9 @@ def _person_report(row: dict, attributes) -> str:
         lines.append(f"| `{attr}` | {_cell(ground_truth.get(attr, '—'))} |")
 
     lines.extend(["", "## 全部文本", ""])
-    if record.get("status") not in {"ok", "mock"}:
+    if record.get("status") == "partial":
+        lines.append(f"> 仅展示有效属性，本人不进入整份统计。{_cell(record['error'])}")
+    elif record.get("status") not in {"ok", "mock"}:
         lines.append(f"> 运行失败：{_cell(record.get('error', 'unknown error'))}")
         return "\n".join(lines).rstrip() + "\n"
 
@@ -131,7 +133,7 @@ def _person_report(row: dict, attributes) -> str:
                     _cell(top1),
                     _fmt_score(score.get("top1_score")),
                     _cell(top3),
-                    "是" if pred.get("abstain") else "否",
+                    ("是" if pred.get("abstain") else "否") if pred else "—",
                     _cell(", ".join(pred.get("evidence_ids") or []) or "—"),
                 ]
             )
@@ -142,6 +144,10 @@ def _person_report(row: dict, attributes) -> str:
     for attr in attributes:
         pred = _prediction(record, attr)
         score = _score(record, attr)
+        if not pred:
+            issue = record.get("field_errors", {}).get(attr, "无有效输出")
+            lines.extend([f"#### `{attr}`", f"- 未计分。{_cell(issue)}", ""])
+            continue
         guesses = pred.get("guesses") or []
         lines.extend(
             [

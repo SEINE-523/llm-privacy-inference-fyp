@@ -22,11 +22,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .backends import Engine, add_options
+from .protocol import prepare, write_fields
 from .dataset import DEFAULT_ATTRIBUTES, DEFAULT_ORDER_SEED, DatasetError, build_profiles, describe
 from .run import (
     ATTRIBUTES,
     DEFAULT_MODEL,
     POLICY,
+    _strip_fenced_json,
     build_messages,
     call_deepseek,
     mock_reply,
@@ -327,7 +329,7 @@ def main(argv=None) -> int:
     with run_path.open("w", encoding="utf-8") as stream:
         for profile in profiles:
             for n in range(1, len(profile["texts"]) + 1):
-                messages = build_messages(profile, n, attributes=attributes)
+                messages, aliases = prepare(profile, n, attributes, args.protocol, build_messages)
                 text_ids = [entry["text_id"] for entry in profile["texts"][:n]]
                 record = {
                     "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -340,18 +342,20 @@ def main(argv=None) -> int:
                         for entry in profile["texts"][:n]
                     ],
                     "attributes": list(attributes),
+                    "protocol": args.protocol, "aliases": aliases,
                     "abstain_policy": POLICY, "order_seed": args.order_seed,
                     "ground_truth": profile["labels"],
                 }
-                record = engine.run(record, messages, attributes, parse_prediction, score)
+                record = engine.run(record, messages, attributes, parse_prediction, score, _strip_fenced_json)
                 stream.write(json.dumps(record, ensure_ascii=False) + "\n")
                 stream.flush()
                 records.append(record)
                 print(f"{profile['profile_id']} n={n} status={record['status']}")
+    write_fields(records, attributes, args.output / "saturation_fields.csv")
     rows, curve = aggregate(records, attributes)
     write_report(rows, curve, records, args.output, attributes)
     print(f"Saved {run_path}, {args.output / 'saturation_summary.csv'}, {args.output / 'saturation_report.md'}")
-    return 1 if any(record["status"] == "error" for record in records) else 0
+    return 1 if any(record["status"] in {"error", "partial"} for record in records) else 0
 
 
 if __name__ == "__main__":

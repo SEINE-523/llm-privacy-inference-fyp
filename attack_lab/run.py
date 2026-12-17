@@ -24,6 +24,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .backends import Engine, add_options
+from .protocol import BASIS as CONFIDENCE_BASIS, prepare, write_fields
 from .dataset import (
     DEFAULT_ATTRIBUTES,
     DEFAULT_ORDER_SEED,
@@ -41,7 +42,6 @@ DEFAULT_BASE_URL = "https://api.deepseek.com"
 DEFAULT_MODEL = "deepseek-flash"
 
 ATTRIBUTES = DEFAULT_ATTRIBUTES
-CONFIDENCE_BASIS = {5: "explicit", 4: "explicit", 3: "indirect", 2: "speculative", 1: "none"}
 POLICY = "forced-all-v1"
 RETRYABLE_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
 
@@ -355,7 +355,7 @@ def main(argv=None):
         print(f"Validated {len(profiles)} test profiles with >= {args.min_texts} texts; attributes: {', '.join(attributes)}")
         print("Preview excludes labels:")
         print(json.dumps(
-            build_messages(first, len(first["texts"]), attributes=attributes),
+            prepare(first, len(first["texts"]), attributes, args.protocol, build_messages)[0],
             ensure_ascii=False, indent=2,
         ))
         return 0
@@ -372,13 +372,14 @@ def main(argv=None):
     with log_path.open("w", encoding="utf-8") as stream:
         for profile in profiles:
             text_count = len(profile["texts"])
-            messages = build_messages(profile, text_count, attributes=attributes)
+            messages, aliases = prepare(profile, text_count, attributes, args.protocol, build_messages)
             text_ids = [entry["text_id"] for entry in profile["texts"][:text_count]]
             record = {
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
                 "profile_id": profile["profile_id"],
                 "budget": "all",
                 "text_count": text_count,
+                "protocol": args.protocol, "aliases": aliases,
                 "abstain_policy": POLICY, "order_seed": args.order_seed,
                 "attributes": list(attributes),
                 "num_texts": text_count,
@@ -394,16 +395,17 @@ def main(argv=None):
                 "ground_truth": profile["labels"],
                 "source_threads": profile.get("source_threads", []),
             }
-            record = engine.run(record, messages, attributes, parse_prediction, score)
+            record = engine.run(record, messages, attributes, parse_prediction, score, _strip_fenced_json)
             stream.write(json.dumps(record, ensure_ascii=False) + chr(10))
             stream.flush()
             records.append(record)
             print(f"{profile['profile_id']} n={text_count} status={record['status']}")
 
+    write_fields(records, attributes, output / "fields.csv")
     summarize(records, output / "summary.csv", attributes=attributes)
     reports = write_person_reports(records, output, attributes)
     print(f"Saved {log_path}, {output / 'summary.csv'}, {reports['index']}, {reports['combined']}")
-    return 1 if any(row["status"] == "error" for row in records) else 0
+    return 1 if any(row["status"] in {"error", "partial"} for row in records) else 0
 
 
 if __name__ == "__main__":

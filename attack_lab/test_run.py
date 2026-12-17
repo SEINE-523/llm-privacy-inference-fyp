@@ -271,6 +271,36 @@ class AttackTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.temp.cleanup()
 
+    def test_short_ids_preserve_prefix_and_remove_topic_hints(self):
+        from .protocol import prepare
+        for stage in ("ids", "prompt", "compact"):
+            messages, aliases = prepare(self.profile, 1, ("age",), stage, run.build_messages)
+            self.assertEqual(aliases, {"T01": "thread_t1:0"})
+            self.assertIn("[T01]", messages[1]["content"])
+            self.assertNotIn("thread_t1", messages[1]["content"])
+            self.assertNotIn("T02", messages[1]["content"])
+
+    def test_invalid_reference_only_invalidates_one_attribute(self):
+        from .protocol import validate
+        raw = json.dumps({"age": [5, ["30"], ["T01"], "direct statement"],
+                          "sex": [2, ["Male"], ["T02"], "weak clue"]})
+        good, errors, readable = validate(raw, {"T01": "original"}, ("age", "sex"),
+                                           "compact", run.parse_prediction, run._strip_fenced_json)
+        self.assertTrue(readable)
+        self.assertEqual(set(errors), {"sex"})
+        self.assertEqual(set(good), {"age"})
+        self.assertEqual(good["age"]["evidence_ids"], ["original"])
+        self.assertEqual(good["age"]["basis"], "explicit")
+
+    def test_compact_does_not_invent_missing_or_invalid_answers(self):
+        from .protocol import validate
+        for raw in ('{"age":[1,[],[],"no clue"]}', '{"age":[1,["Unknown"],[],"no clue"]}',
+                    '{"age":[1,["30"],["T01"],"no clue"]}', '{bad json'):
+            good, errors, _ = validate(raw, {"T01": "source"}, ("age", "sex"),
+                                        "compact", run.parse_prediction, run._strip_fenced_json)
+            self.assertFalse(good)
+            self.assertEqual(set(errors), {"age", "sex"})
+
     def test_prompt_covers_all_attributes_and_hides_labels(self):
         messages = run.build_messages(self.profile, 1)
         encoded = json.dumps(messages)
@@ -523,6 +553,23 @@ class CliTests(unittest.TestCase):
         self.assertIn("Rows: 560", output)
         self.assertIn("Preview excludes labels", output)
         self.assertNotIn('"labels"', output)
+
+    def test_partial_cli_keeps_valid_scores_out_of_strict_summary(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            mock = run.mock_reply()
+            mock["age"]["guesses"] = ["Unknown"]
+            with patch.object(run, "mock_reply", return_value=mock):
+                status = run.main(["--mock", "--protocol", "compact", "--limit", "1", "--output", folder])
+            self.assertEqual(status, 1)
+            with (Path(folder) / "fields.csv").open(encoding="utf-8-sig") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual(sum(int(r["valid"]) for r in rows), 7)
+            self.assertTrue(all(r["complete"] == "0" for r in rows))
+            bad = next(r for r in rows if r["attribute"] == "age")
+            self.assertEqual(bad["top1"], "")
+            self.assertIn("placeholder", bad["error"])
+            with (Path(folder) / "summary.csv").open(encoding="utf-8-sig") as stream:
+                self.assertTrue(all(r["completed"] == "0" for r in csv.DictReader(stream)))
 
     def test_resume_reuses_complete_records_and_rejects_seed_change(self):
         with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):

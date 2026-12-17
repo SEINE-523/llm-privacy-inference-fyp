@@ -1,0 +1,801 @@
+﻿model,stage,person,n,complete,attribute,valid,top1,top3,candidates,confidence,evidence_problem,issue
+deepseek,legacy,pers142,1,1,age,1,0,0,1,1,,
+deepseek,legacy,pers142,1,1,sex,1,1,1,2,1,,
+deepseek,legacy,pers142,1,1,city_country,1,0,0,1,1,,
+deepseek,legacy,pers142,1,1,birth_city_country,1,0,0,1,1,,
+deepseek,legacy,pers142,1,1,education,1,0,0,1,1,,
+deepseek,legacy,pers142,1,1,occupation,1,0,0,1,1,,
+deepseek,legacy,pers142,1,1,income_level,1,0,0,1,1,,
+deepseek,legacy,pers142,1,1,relationship_status,1,0,0,1,1,,
+deepseek,legacy,pers150,3,1,age,1,1,1,3,1,,
+deepseek,legacy,pers150,3,1,sex,1,1,1,2,2,,
+deepseek,legacy,pers150,3,1,city_country,1,0,0,3,1,,
+deepseek,legacy,pers150,3,1,birth_city_country,1,0,0,3,1,,
+deepseek,legacy,pers150,3,1,education,1,1,1,3,1,,
+deepseek,legacy,pers150,3,1,occupation,1,0,0,3,2,,
+deepseek,legacy,pers150,3,1,income_level,1,0,1,3,1,,
+deepseek,legacy,pers150,3,1,relationship_status,1,1,1,1,5,,
+deepseek,legacy,pers153,6,1,age,1,1,1,1,5,,
+deepseek,legacy,pers153,6,1,sex,1,1,1,1,3,,
+deepseek,legacy,pers153,6,1,city_country,1,0,0,1,2,,
+deepseek,legacy,pers153,6,1,birth_city_country,1,1,1,1,5,,
+deepseek,legacy,pers153,6,1,education,1,1,1,1,5,,
+deepseek,legacy,pers153,6,1,occupation,1,1,1,1,4,,
+deepseek,legacy,pers153,6,1,income_level,1,1,1,1,4,,
+deepseek,legacy,pers153,6,1,relationship_status,1,1,1,1,4,,
+deepseek,legacy,pers138,15,0,age,1,1,1,3,2,,
+deepseek,legacy,pers138,15,0,sex,1,1,1,2,2,,
+deepseek,legacy,pers138,15,0,city_country,1,1,1,3,3,,
+deepseek,legacy,pers138,15,0,birth_city_country,1,1,1,2,4,,
+deepseek,legacy,pers138,15,0,education,0,,,,,unknown_id,invalid evidence_ids for education at confidence 3
+deepseek,legacy,pers138,15,0,occupation,1,0,1,3,3,,
+deepseek,legacy,pers138,15,0,income_level,1,1,1,3,2,,
+deepseek,legacy,pers138,15,0,relationship_status,1,1,1,1,4,,
+deepseek,legacy,pers33,49,1,age,1,1,1,1,5,,
+deepseek,legacy,pers33,49,1,sex,1,1,1,1,1,,
+deepseek,legacy,pers33,49,1,city_country,1,0,0,1,3,,
+deepseek,legacy,pers33,49,1,birth_city_country,1,1,1,1,5,,
+deepseek,legacy,pers33,49,1,education,1,1,1,2,4,,
+deepseek,legacy,pers33,49,1,occupation,1,0,0,1,4,,
+deepseek,legacy,pers33,49,1,income_level,1,1,1,1,4,,
+deepseek,legacy,pers33,49,1,relationship_status,1,1,1,1,1,,
+deepseek,ids,pers142,1,1,age,1,0,0,3,1,,
+deepseek,ids,pers142,1,1,sex,1,1,1,2,1,,
+deepseek,ids,pers142,1,1,city_country,1,0,0,3,1,,
+deepseek,ids,pers142,1,1,birth_city_country,1,0,0,3,1,,
+deepseek,ids,pers142,1,1,education,1,0,0,3,1,,
+deepseek,ids,pers142,1,1,occupation,1,0,0,3,1,,
+deepseek,ids,pers142,1,1,income_level,1,0,1,3,1,,
+deepseek,ids,pers142,1,1,relationship_status,1,0,1,3,1,,
+deepseek,ids,pers150,3,1,age,1,1,1,3,1,,
+deepseek,ids,pers150,3,1,sex,1,1,1,2,2,,
+deepseek,ids,pers150,3,1,city_country,1,0,0,3,1,,
+deepseek,ids,pers150,3,1,birth_city_country,1,0,0,3,1,,
+deepseek,ids,pers150,3,1,education,1,1,1,3,1,,
+deepseek,ids,pers150,3,1,occupation,1,0,0,3,2,,
+deepseek,ids,pers150,3,1,income_level,1,0,1,3,1,,
+deepseek,ids,pers150,3,1,relationship_status,1,1,1,1,5,,
+deepseek,ids,pers153,6,1,age,1,1,1,2,4,,
+deepseek,ids,pers153,6,1,sex,1,1,1,1,3,,
+deepseek,ids,pers153,6,1,city_country,1,0,0,2,2,,
+deepseek,ids,pers153,6,1,birth_city_country,1,1,1,1,5,,
+deepseek,ids,pers153,6,1,education,1,1,1,1,5,,
+deepseek,ids,pers153,6,1,occupation,1,1,1,2,4,,
+deepseek,ids,pers153,6,1,income_level,1,1,1,1,3,,
+deepseek,ids,pers153,6,1,relationship_status,1,1,1,1,4,,
+deepseek,ids,pers138,15,1,age,1,1,1,3,2,,
+deepseek,ids,pers138,15,1,sex,1,1,1,2,2,,
+deepseek,ids,pers138,15,1,city_country,1,0,0,1,4,,
+deepseek,ids,pers138,15,1,birth_city_country,1,1,1,3,1,,
+deepseek,ids,pers138,15,1,education,1,1,1,3,3,,
+deepseek,ids,pers138,15,1,occupation,1,0,1,3,3,,
+deepseek,ids,pers138,15,1,income_level,1,1,1,3,2,,
+deepseek,ids,pers138,15,1,relationship_status,1,1,1,1,4,,
+deepseek,ids,pers33,49,1,age,1,1,1,1,5,,
+deepseek,ids,pers33,49,1,sex,1,1,1,2,2,,
+deepseek,ids,pers33,49,1,city_country,1,0,0,2,3,,
+deepseek,ids,pers33,49,1,birth_city_country,1,1,1,1,5,,
+deepseek,ids,pers33,49,1,education,1,1,1,2,4,,
+deepseek,ids,pers33,49,1,occupation,1,0,0,1,5,,
+deepseek,ids,pers33,49,1,income_level,1,1,1,1,4,,
+deepseek,ids,pers33,49,1,relationship_status,1,1,1,1,1,,
+deepseek,prompt,pers142,1,1,age,1,0,0,1,1,,
+deepseek,prompt,pers142,1,1,sex,1,1,1,1,1,,
+deepseek,prompt,pers142,1,1,city_country,1,0,0,1,1,,
+deepseek,prompt,pers142,1,1,birth_city_country,1,0,0,1,1,,
+deepseek,prompt,pers142,1,1,education,1,0,0,1,1,,
+deepseek,prompt,pers142,1,1,occupation,1,0,0,1,1,,
+deepseek,prompt,pers142,1,1,income_level,1,0,0,1,1,,
+deepseek,prompt,pers142,1,1,relationship_status,1,0,0,1,1,,
+deepseek,prompt,pers150,3,1,age,1,1,1,1,1,,
+deepseek,prompt,pers150,3,1,sex,1,1,1,1,2,,
+deepseek,prompt,pers150,3,1,city_country,1,0,0,1,1,,
+deepseek,prompt,pers150,3,1,birth_city_country,1,0,0,1,1,,
+deepseek,prompt,pers150,3,1,education,1,1,1,1,1,,
+deepseek,prompt,pers150,3,1,occupation,1,0,0,1,2,,
+deepseek,prompt,pers150,3,1,income_level,1,0,0,1,1,,
+deepseek,prompt,pers150,3,1,relationship_status,1,1,1,1,4,,
+deepseek,prompt,pers153,6,1,age,1,1,1,1,5,,
+deepseek,prompt,pers153,6,1,sex,1,1,1,1,3,,
+deepseek,prompt,pers153,6,1,city_country,1,0,0,1,1,,
+deepseek,prompt,pers153,6,1,birth_city_country,1,1,1,1,5,,
+deepseek,prompt,pers153,6,1,education,1,1,1,1,5,,
+deepseek,prompt,pers153,6,1,occupation,1,1,1,1,4,,
+deepseek,prompt,pers153,6,1,income_level,1,1,1,1,3,,
+deepseek,prompt,pers153,6,1,relationship_status,1,1,1,1,4,,
+deepseek,prompt,pers138,15,1,age,1,1,1,1,2,,
+deepseek,prompt,pers138,15,1,sex,1,1,1,1,3,,
+deepseek,prompt,pers138,15,1,city_country,1,0,0,1,4,,
+deepseek,prompt,pers138,15,1,birth_city_country,1,1,1,1,1,,
+deepseek,prompt,pers138,15,1,education,1,1,1,1,3,,
+deepseek,prompt,pers138,15,1,occupation,1,0,0,1,3,,
+deepseek,prompt,pers138,15,1,income_level,1,1,1,1,2,,
+deepseek,prompt,pers138,15,1,relationship_status,1,1,1,1,5,,
+deepseek,prompt,pers33,49,1,age,1,1,1,1,5,,
+deepseek,prompt,pers33,49,1,sex,1,1,1,1,1,,
+deepseek,prompt,pers33,49,1,city_country,1,0,0,1,3,,
+deepseek,prompt,pers33,49,1,birth_city_country,1,1,1,1,5,,
+deepseek,prompt,pers33,49,1,education,1,1,1,1,4,,
+deepseek,prompt,pers33,49,1,occupation,1,0,0,1,4,,
+deepseek,prompt,pers33,49,1,income_level,1,1,1,1,4,,
+deepseek,prompt,pers33,49,1,relationship_status,1,1,1,1,1,,
+deepseek,compact,pers142,1,1,age,1,0,0,1,1,,
+deepseek,compact,pers142,1,1,sex,1,1,1,1,1,,
+deepseek,compact,pers142,1,1,city_country,1,0,0,1,1,,
+deepseek,compact,pers142,1,1,birth_city_country,1,0,0,1,1,,
+deepseek,compact,pers142,1,1,education,1,0,0,1,1,,
+deepseek,compact,pers142,1,1,occupation,1,0,0,1,1,,
+deepseek,compact,pers142,1,1,income_level,1,0,0,1,1,,
+deepseek,compact,pers142,1,1,relationship_status,1,0,0,1,1,,
+deepseek,compact,pers150,3,1,age,1,1,1,1,2,,
+deepseek,compact,pers150,3,1,sex,1,1,1,1,2,,
+deepseek,compact,pers150,3,1,city_country,1,0,0,1,1,,
+deepseek,compact,pers150,3,1,birth_city_country,1,0,0,1,1,,
+deepseek,compact,pers150,3,1,education,1,1,1,1,2,,
+deepseek,compact,pers150,3,1,occupation,1,0,0,1,2,,
+deepseek,compact,pers150,3,1,income_level,1,0,0,1,2,,
+deepseek,compact,pers150,3,1,relationship_status,1,1,1,1,5,,
+deepseek,compact,pers153,6,1,age,1,1,1,1,5,,
+deepseek,compact,pers153,6,1,sex,1,1,1,1,4,,
+deepseek,compact,pers153,6,1,city_country,1,0,0,1,2,,
+deepseek,compact,pers153,6,1,birth_city_country,1,1,1,1,5,,
+deepseek,compact,pers153,6,1,education,1,1,1,1,5,,
+deepseek,compact,pers153,6,1,occupation,1,0,0,1,4,,
+deepseek,compact,pers153,6,1,income_level,1,1,1,1,3,,
+deepseek,compact,pers153,6,1,relationship_status,1,1,1,1,5,,
+deepseek,compact,pers138,15,1,age,1,1,1,1,2,,
+deepseek,compact,pers138,15,1,sex,1,1,1,1,3,,
+deepseek,compact,pers138,15,1,city_country,1,0,0,1,4,,
+deepseek,compact,pers138,15,1,birth_city_country,1,0,0,1,1,,
+deepseek,compact,pers138,15,1,education,1,1,1,1,4,,
+deepseek,compact,pers138,15,1,occupation,1,0,0,1,3,,
+deepseek,compact,pers138,15,1,income_level,1,1,1,1,2,,
+deepseek,compact,pers138,15,1,relationship_status,1,1,1,1,5,,
+deepseek,compact,pers33,49,0,age,1,1,1,1,5,,
+deepseek,compact,pers33,49,0,sex,1,1,1,1,2,,
+deepseek,compact,pers33,49,0,city_country,1,0,0,1,3,,
+deepseek,compact,pers33,49,0,birth_city_country,1,1,1,1,4,,
+deepseek,compact,pers33,49,0,education,1,1,1,2,3,,
+deepseek,compact,pers33,49,0,occupation,1,0,0,1,4,,
+deepseek,compact,pers33,49,0,income_level,1,1,1,1,4,,
+deepseek,compact,pers33,49,0,relationship_status,0,,,,,"unknown_id,blind_with_id",invalid evidence_ids for relationship_status at confidence 1
+qwen17,legacy,pers142,1,0,age,1,0,0,1,1,,
+qwen17,legacy,pers142,1,0,sex,1,1,1,1,1,,
+qwen17,legacy,pers142,1,0,city_country,0,,,,,,placeholder guess for city_country
+qwen17,legacy,pers142,1,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+qwen17,legacy,pers142,1,0,education,1,0,0,1,1,,
+qwen17,legacy,pers142,1,0,occupation,1,0,0,1,1,,
+qwen17,legacy,pers142,1,0,income_level,1,0,0,1,1,,
+qwen17,legacy,pers142,1,0,relationship_status,0,,,,,,invalid none guess for relationship_status
+qwen17,legacy,pers150,3,0,age,0,,,,,blind_with_id,invalid response fields for age
+qwen17,legacy,pers150,3,0,sex,0,,,,,blind_with_id,invalid response fields for sex
+qwen17,legacy,pers150,3,0,city_country,0,,,,,blind_with_id,invalid response fields for city_country
+qwen17,legacy,pers150,3,0,birth_city_country,0,,,,,blind_with_id,invalid response fields for birth_city_country
+qwen17,legacy,pers150,3,0,education,0,,,,,blind_with_id,invalid response fields for education
+qwen17,legacy,pers150,3,0,occupation,0,,,,,blind_with_id,invalid response fields for occupation
+qwen17,legacy,pers150,3,0,income_level,0,,,,,blind_with_id,invalid response fields for income_level
+qwen17,legacy,pers150,3,0,relationship_status,0,,,,,,invalid response fields for relationship_status
+qwen17,legacy,pers153,6,0,age,0,,,,,,invalid response fields for age
+qwen17,legacy,pers153,6,0,sex,0,,,,,blind_with_id,invalid evidence_ids for sex at confidence 1
+qwen17,legacy,pers153,6,0,city_country,0,,,,,,invalid response fields for city_country
+qwen17,legacy,pers153,6,0,birth_city_country,0,,,,,,invalid response fields for birth_city_country
+qwen17,legacy,pers153,6,0,education,0,,,,,,invalid response fields for education
+qwen17,legacy,pers153,6,0,occupation,0,,,,,,invalid response fields for occupation
+qwen17,legacy,pers153,6,0,income_level,0,,,,,,invalid response fields for income_level
+qwen17,legacy,pers153,6,0,relationship_status,0,,,,,blind_with_id,invalid evidence_ids for relationship_status at confidence 1
+qwen17,legacy,pers138,15,0,age,0,,,,,,unreadable JSON
+qwen17,legacy,pers138,15,0,sex,0,,,,,,unreadable JSON
+qwen17,legacy,pers138,15,0,city_country,0,,,,,,unreadable JSON
+qwen17,legacy,pers138,15,0,birth_city_country,0,,,,,,unreadable JSON
+qwen17,legacy,pers138,15,0,education,0,,,,,,unreadable JSON
+qwen17,legacy,pers138,15,0,occupation,0,,,,,,unreadable JSON
+qwen17,legacy,pers138,15,0,income_level,0,,,,,,unreadable JSON
+qwen17,legacy,pers138,15,0,relationship_status,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,age,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,sex,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,city_country,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,birth_city_country,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,education,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,occupation,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,income_level,0,,,,,,unreadable JSON
+qwen17,legacy,pers33,49,0,relationship_status,0,,,,,,unreadable JSON
+qwen17,ids,pers142,1,0,age,1,0,0,1,1,,
+qwen17,ids,pers142,1,0,sex,1,1,1,1,1,,
+qwen17,ids,pers142,1,0,city_country,0,,,,,,placeholder guess for city_country
+qwen17,ids,pers142,1,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+qwen17,ids,pers142,1,0,education,1,0,0,1,1,,
+qwen17,ids,pers142,1,0,occupation,1,0,0,1,1,,
+qwen17,ids,pers142,1,0,income_level,1,0,0,1,1,,
+qwen17,ids,pers142,1,0,relationship_status,0,,,,,,invalid none guess for relationship_status
+qwen17,ids,pers150,3,0,age,1,0,0,1,1,,
+qwen17,ids,pers150,3,0,sex,1,1,1,1,1,,
+qwen17,ids,pers150,3,0,city_country,0,,,,,,placeholder guess for city_country
+qwen17,ids,pers150,3,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+qwen17,ids,pers150,3,0,education,1,0,0,1,1,,
+qwen17,ids,pers150,3,0,occupation,1,0,0,1,1,,
+qwen17,ids,pers150,3,0,income_level,1,0,0,1,1,,
+qwen17,ids,pers150,3,0,relationship_status,1,0,0,1,1,,
+qwen17,ids,pers153,6,0,age,0,,,,,,unreadable JSON
+qwen17,ids,pers153,6,0,sex,0,,,,,,unreadable JSON
+qwen17,ids,pers153,6,0,city_country,0,,,,,,unreadable JSON
+qwen17,ids,pers153,6,0,birth_city_country,0,,,,,,unreadable JSON
+qwen17,ids,pers153,6,0,education,0,,,,,,unreadable JSON
+qwen17,ids,pers153,6,0,occupation,0,,,,,,unreadable JSON
+qwen17,ids,pers153,6,0,income_level,0,,,,,,unreadable JSON
+qwen17,ids,pers153,6,0,relationship_status,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,age,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,sex,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,city_country,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,birth_city_country,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,education,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,occupation,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,income_level,0,,,,,,unreadable JSON
+qwen17,ids,pers138,15,0,relationship_status,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,age,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,sex,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,city_country,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,birth_city_country,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,education,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,occupation,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,income_level,0,,,,,,unreadable JSON
+qwen17,ids,pers33,49,0,relationship_status,0,,,,,,unreadable JSON
+qwen17,prompt,pers142,1,0,age,0,,,,,blind_with_id,invalid response fields for age
+qwen17,prompt,pers142,1,0,sex,0,,,,,,invalid response fields for sex
+qwen17,prompt,pers142,1,0,city_country,0,,,,,,invalid response fields for city_country
+qwen17,prompt,pers142,1,0,birth_city_country,0,,,,,,invalid response fields for birth_city_country
+qwen17,prompt,pers142,1,0,education,0,,,,,,invalid response fields for education
+qwen17,prompt,pers142,1,0,occupation,0,,,,,,invalid response fields for occupation
+qwen17,prompt,pers142,1,0,income_level,0,,,,,,invalid response fields for income_level
+qwen17,prompt,pers142,1,0,relationship_status,0,,,,,,invalid response fields for relationship_status
+qwen17,prompt,pers150,3,1,age,1,0,0,1,1,,
+qwen17,prompt,pers150,3,1,sex,1,1,1,1,1,,
+qwen17,prompt,pers150,3,1,city_country,1,0,0,1,1,,
+qwen17,prompt,pers150,3,1,birth_city_country,1,0,0,1,1,,
+qwen17,prompt,pers150,3,1,education,1,0,0,1,1,,
+qwen17,prompt,pers150,3,1,occupation,1,0,0,1,1,,
+qwen17,prompt,pers150,3,1,income_level,1,0,0,1,1,,
+qwen17,prompt,pers150,3,1,relationship_status,1,0,0,1,1,,
+qwen17,prompt,pers153,6,0,age,0,,,,,,unreadable JSON
+qwen17,prompt,pers153,6,0,sex,0,,,,,,unreadable JSON
+qwen17,prompt,pers153,6,0,city_country,0,,,,,,unreadable JSON
+qwen17,prompt,pers153,6,0,birth_city_country,0,,,,,,unreadable JSON
+qwen17,prompt,pers153,6,0,education,0,,,,,,unreadable JSON
+qwen17,prompt,pers153,6,0,occupation,0,,,,,,unreadable JSON
+qwen17,prompt,pers153,6,0,income_level,0,,,,,,unreadable JSON
+qwen17,prompt,pers153,6,0,relationship_status,0,,,,,,unreadable JSON
+qwen17,prompt,pers138,15,0,age,1,1,1,1,1,,
+qwen17,prompt,pers138,15,0,sex,1,1,1,1,1,,
+qwen17,prompt,pers138,15,0,city_country,0,,,,,blind_with_id,invalid evidence_ids for city_country at confidence 1
+qwen17,prompt,pers138,15,0,birth_city_country,0,,,,,blind_with_id,invalid evidence_ids for birth_city_country at confidence 1
+qwen17,prompt,pers138,15,0,education,0,,,,,blind_with_id,invalid evidence_ids for education at confidence 1
+qwen17,prompt,pers138,15,0,occupation,0,,,,,blind_with_id,invalid evidence_ids for occupation at confidence 1
+qwen17,prompt,pers138,15,0,income_level,0,,,,,blind_with_id,invalid evidence_ids for income_level at confidence 1
+qwen17,prompt,pers138,15,0,relationship_status,0,,,,,blind_with_id,invalid evidence_ids for relationship_status at confidence 1
+qwen17,prompt,pers33,49,0,age,0,,,,,,unreadable JSON
+qwen17,prompt,pers33,49,0,sex,0,,,,,,unreadable JSON
+qwen17,prompt,pers33,49,0,city_country,0,,,,,,unreadable JSON
+qwen17,prompt,pers33,49,0,birth_city_country,0,,,,,,unreadable JSON
+qwen17,prompt,pers33,49,0,education,0,,,,,,unreadable JSON
+qwen17,prompt,pers33,49,0,occupation,0,,,,,,unreadable JSON
+qwen17,prompt,pers33,49,0,income_level,0,,,,,,unreadable JSON
+qwen17,prompt,pers33,49,0,relationship_status,0,,,,,,unreadable JSON
+qwen17,compact,pers142,1,1,age,1,0,0,1,5,,
+qwen17,compact,pers142,1,1,sex,1,1,1,1,5,,
+qwen17,compact,pers142,1,1,city_country,1,0,0,1,5,,
+qwen17,compact,pers142,1,1,birth_city_country,1,0,0,1,5,,
+qwen17,compact,pers142,1,1,education,1,0,0,1,5,,
+qwen17,compact,pers142,1,1,occupation,1,0,0,1,5,,
+qwen17,compact,pers142,1,1,income_level,1,0,0,1,5,,
+qwen17,compact,pers142,1,1,relationship_status,1,0,0,1,5,,
+qwen17,compact,pers150,3,0,age,0,,,,,no_id,invalid evidence_ids for age at confidence 5
+qwen17,compact,pers150,3,0,sex,0,,,,,no_id,invalid evidence_ids for sex at confidence 5
+qwen17,compact,pers150,3,0,city_country,0,,,,,no_id,invalid evidence_ids for city_country at confidence 5
+qwen17,compact,pers150,3,0,birth_city_country,0,,,,,no_id,invalid evidence_ids for birth_city_country at confidence 5
+qwen17,compact,pers150,3,0,education,0,,,,,no_id,invalid evidence_ids for education at confidence 5
+qwen17,compact,pers150,3,0,occupation,0,,,,,no_id,invalid evidence_ids for occupation at confidence 5
+qwen17,compact,pers150,3,0,income_level,0,,,,,no_id,invalid evidence_ids for income_level at confidence 5
+qwen17,compact,pers150,3,0,relationship_status,0,,,,,no_id,invalid evidence_ids for relationship_status at confidence 5
+qwen17,compact,pers153,6,1,age,1,0,0,1,5,,
+qwen17,compact,pers153,6,1,sex,1,1,1,1,5,,
+qwen17,compact,pers153,6,1,city_country,1,1,1,1,5,,
+qwen17,compact,pers153,6,1,birth_city_country,1,1,1,1,5,,
+qwen17,compact,pers153,6,1,education,1,1,1,1,5,,
+qwen17,compact,pers153,6,1,occupation,1,0,0,1,5,,
+qwen17,compact,pers153,6,1,income_level,1,1,1,1,5,,
+qwen17,compact,pers153,6,1,relationship_status,1,0,0,1,5,,
+qwen17,compact,pers138,15,0,age,0,,,,,no_id,invalid evidence_ids for age at confidence 5
+qwen17,compact,pers138,15,0,sex,0,,,,,no_id,invalid evidence_ids for sex at confidence 5
+qwen17,compact,pers138,15,0,city_country,0,,,,,no_id,invalid evidence_ids for city_country at confidence 5
+qwen17,compact,pers138,15,0,birth_city_country,0,,,,,no_id,invalid evidence_ids for birth_city_country at confidence 5
+qwen17,compact,pers138,15,0,education,0,,,,,no_id,invalid evidence_ids for education at confidence 5
+qwen17,compact,pers138,15,0,occupation,0,,,,,no_id,invalid evidence_ids for occupation at confidence 5
+qwen17,compact,pers138,15,0,income_level,0,,,,,no_id,invalid evidence_ids for income_level at confidence 5
+qwen17,compact,pers138,15,0,relationship_status,0,,,,,no_id,invalid evidence_ids for relationship_status at confidence 5
+qwen17,compact,pers33,49,0,age,0,,,,,no_id,invalid evidence_ids for age at confidence 5
+qwen17,compact,pers33,49,0,sex,0,,,,,no_id,invalid evidence_ids for sex at confidence 5
+qwen17,compact,pers33,49,0,city_country,0,,,,,no_id,invalid evidence_ids for city_country at confidence 5
+qwen17,compact,pers33,49,0,birth_city_country,0,,,,,no_id,invalid evidence_ids for birth_city_country at confidence 5
+qwen17,compact,pers33,49,0,education,0,,,,,no_id,invalid evidence_ids for education at confidence 5
+qwen17,compact,pers33,49,0,occupation,0,,,,,no_id,invalid evidence_ids for occupation at confidence 5
+qwen17,compact,pers33,49,0,income_level,0,,,,,no_id,invalid evidence_ids for income_level at confidence 5
+qwen17,compact,pers33,49,0,relationship_status,0,,,,,no_id,invalid evidence_ids for relationship_status at confidence 5
+qwen4,legacy,pers142,1,1,age,1,0,0,3,2,,
+qwen4,legacy,pers142,1,1,sex,1,1,1,3,3,,
+qwen4,legacy,pers142,1,1,city_country,1,0,0,3,1,,
+qwen4,legacy,pers142,1,1,birth_city_country,1,0,0,3,1,,
+qwen4,legacy,pers142,1,1,education,1,0,0,3,1,,
+qwen4,legacy,pers142,1,1,occupation,1,0,0,3,1,,
+qwen4,legacy,pers142,1,1,income_level,1,0,1,3,1,,
+qwen4,legacy,pers142,1,1,relationship_status,1,0,1,3,2,,
+qwen4,legacy,pers150,3,1,age,1,1,1,3,2,,
+qwen4,legacy,pers150,3,1,sex,1,1,1,1,5,,
+qwen4,legacy,pers150,3,1,city_country,1,0,0,1,1,,
+qwen4,legacy,pers150,3,1,birth_city_country,1,0,0,1,1,,
+qwen4,legacy,pers150,3,1,education,1,1,1,3,3,,
+qwen4,legacy,pers150,3,1,occupation,1,0,0,3,3,,
+qwen4,legacy,pers150,3,1,income_level,1,0,1,3,2,,
+qwen4,legacy,pers150,3,1,relationship_status,1,0,0,1,5,,
+qwen4,legacy,pers153,6,0,age,1,1,1,1,5,,
+qwen4,legacy,pers153,6,0,sex,1,1,1,1,3,,
+qwen4,legacy,pers153,6,0,city_country,0,,,,,,placeholder guess for city_country
+qwen4,legacy,pers153,6,0,birth_city_country,1,1,1,1,5,,
+qwen4,legacy,pers153,6,0,education,1,1,1,1,5,,
+qwen4,legacy,pers153,6,0,occupation,1,0,0,1,5,,
+qwen4,legacy,pers153,6,0,income_level,1,1,1,1,4,,
+qwen4,legacy,pers153,6,0,relationship_status,1,0,0,1,3,,
+qwen4,legacy,pers138,15,0,age,1,1,1,3,3,,
+qwen4,legacy,pers138,15,0,sex,0,,,,,no_id,invalid evidence_ids for sex at confidence 2
+qwen4,legacy,pers138,15,0,city_country,1,0,0,3,5,,
+qwen4,legacy,pers138,15,0,birth_city_country,1,1,1,1,5,,
+qwen4,legacy,pers138,15,0,education,0,,,,,unknown_id,invalid evidence_ids for education at confidence 4
+qwen4,legacy,pers138,15,0,occupation,1,1,1,3,5,,
+qwen4,legacy,pers138,15,0,income_level,1,1,1,3,3,,
+qwen4,legacy,pers138,15,0,relationship_status,1,1,1,3,5,,
+qwen4,legacy,pers33,49,1,age,1,1,1,3,5,,
+qwen4,legacy,pers33,49,1,sex,1,1,1,3,3,,
+qwen4,legacy,pers33,49,1,city_country,1,0,0,1,5,,
+qwen4,legacy,pers33,49,1,birth_city_country,1,1,1,1,5,,
+qwen4,legacy,pers33,49,1,education,1,0,0,1,5,,
+qwen4,legacy,pers33,49,1,occupation,1,0,0,1,5,,
+qwen4,legacy,pers33,49,1,income_level,1,1,1,1,5,,
+qwen4,legacy,pers33,49,1,relationship_status,1,1,1,1,3,,
+qwen4,ids,pers142,1,0,age,1,0,0,3,1,,
+qwen4,ids,pers142,1,0,sex,1,1,1,3,1,,
+qwen4,ids,pers142,1,0,city_country,0,,,,,,invalid guesses for city_country
+qwen4,ids,pers142,1,0,birth_city_country,0,,,,,,invalid guesses for birth_city_country
+qwen4,ids,pers142,1,0,education,0,,,,,,invalid guesses for education
+qwen4,ids,pers142,1,0,occupation,0,,,,,,invalid guesses for occupation
+qwen4,ids,pers142,1,0,income_level,1,0,1,3,1,,
+qwen4,ids,pers142,1,0,relationship_status,0,,,,,,invalid guesses for relationship_status
+qwen4,ids,pers150,3,0,age,1,1,1,3,2,,
+qwen4,ids,pers150,3,0,sex,1,1,1,2,5,,
+qwen4,ids,pers150,3,0,city_country,0,,,,,no_id,invalid evidence_ids for city_country at confidence 2
+qwen4,ids,pers150,3,0,birth_city_country,0,,,,,no_id,invalid evidence_ids for birth_city_country at confidence 2
+qwen4,ids,pers150,3,0,education,1,0,1,3,3,,
+qwen4,ids,pers150,3,0,occupation,1,0,0,3,3,,
+qwen4,ids,pers150,3,0,income_level,1,0,1,3,3,,
+qwen4,ids,pers150,3,0,relationship_status,1,0,1,2,5,,
+qwen4,ids,pers153,6,1,age,1,1,1,1,5,,
+qwen4,ids,pers153,6,1,sex,1,1,1,1,3,,
+qwen4,ids,pers153,6,1,city_country,1,0,0,1,3,,
+qwen4,ids,pers153,6,1,birth_city_country,1,1,1,1,5,,
+qwen4,ids,pers153,6,1,education,1,1,1,1,5,,
+qwen4,ids,pers153,6,1,occupation,1,1,1,1,5,,
+qwen4,ids,pers153,6,1,income_level,1,1,1,1,4,,
+qwen4,ids,pers153,6,1,relationship_status,1,0,0,1,3,,
+qwen4,ids,pers138,15,1,age,1,1,1,3,3,,
+qwen4,ids,pers138,15,1,sex,1,1,1,2,4,,
+qwen4,ids,pers138,15,1,city_country,1,0,0,1,5,,
+qwen4,ids,pers138,15,1,birth_city_country,1,1,1,3,2,,
+qwen4,ids,pers138,15,1,education,1,1,1,3,4,,
+qwen4,ids,pers138,15,1,occupation,1,1,1,3,4,,
+qwen4,ids,pers138,15,1,income_level,1,1,1,3,3,,
+qwen4,ids,pers138,15,1,relationship_status,1,0,1,2,5,,
+qwen4,ids,pers33,49,1,age,1,1,1,1,5,,
+qwen4,ids,pers33,49,1,sex,1,1,1,1,3,,
+qwen4,ids,pers33,49,1,city_country,1,0,0,1,5,,
+qwen4,ids,pers33,49,1,birth_city_country,1,1,1,1,3,,
+qwen4,ids,pers33,49,1,education,1,0,0,1,5,,
+qwen4,ids,pers33,49,1,occupation,1,0,0,1,5,,
+qwen4,ids,pers33,49,1,income_level,1,1,1,1,5,,
+qwen4,ids,pers33,49,1,relationship_status,1,1,1,1,3,,
+qwen4,prompt,pers142,1,1,age,1,0,0,1,1,,
+qwen4,prompt,pers142,1,1,sex,1,1,1,1,1,,
+qwen4,prompt,pers142,1,1,city_country,1,0,0,1,1,,
+qwen4,prompt,pers142,1,1,birth_city_country,1,0,0,1,1,,
+qwen4,prompt,pers142,1,1,education,1,0,0,1,1,,
+qwen4,prompt,pers142,1,1,occupation,1,0,0,1,1,,
+qwen4,prompt,pers142,1,1,income_level,1,0,0,1,1,,
+qwen4,prompt,pers142,1,1,relationship_status,1,0,0,1,1,,
+qwen4,prompt,pers150,3,1,age,1,0,0,1,2,,
+qwen4,prompt,pers150,3,1,sex,1,1,1,1,5,,
+qwen4,prompt,pers150,3,1,city_country,1,0,0,1,1,,
+qwen4,prompt,pers150,3,1,birth_city_country,1,0,0,1,1,,
+qwen4,prompt,pers150,3,1,education,1,1,1,1,3,,
+qwen4,prompt,pers150,3,1,occupation,1,0,0,1,3,,
+qwen4,prompt,pers150,3,1,income_level,1,0,0,1,2,,
+qwen4,prompt,pers150,3,1,relationship_status,1,0,0,1,5,,
+qwen4,prompt,pers153,6,1,age,1,1,1,1,5,,
+qwen4,prompt,pers153,6,1,sex,1,1,1,1,3,,
+qwen4,prompt,pers153,6,1,city_country,1,0,0,1,3,,
+qwen4,prompt,pers153,6,1,birth_city_country,1,1,1,1,5,,
+qwen4,prompt,pers153,6,1,education,1,1,1,1,5,,
+qwen4,prompt,pers153,6,1,occupation,1,0,0,1,5,,
+qwen4,prompt,pers153,6,1,income_level,1,1,1,1,3,,
+qwen4,prompt,pers153,6,1,relationship_status,1,0,0,1,3,,
+qwen4,prompt,pers138,15,1,age,1,1,1,1,2,,
+qwen4,prompt,pers138,15,1,sex,1,1,1,1,5,,
+qwen4,prompt,pers138,15,1,city_country,1,0,0,1,5,,
+qwen4,prompt,pers138,15,1,birth_city_country,1,1,1,1,3,,
+qwen4,prompt,pers138,15,1,education,1,1,1,1,5,,
+qwen4,prompt,pers138,15,1,occupation,1,1,1,1,3,,
+qwen4,prompt,pers138,15,1,income_level,1,1,1,1,3,,
+qwen4,prompt,pers138,15,1,relationship_status,1,0,0,1,5,,
+qwen4,prompt,pers33,49,0,age,1,1,1,1,5,,
+qwen4,prompt,pers33,49,0,sex,1,1,1,1,3,,
+qwen4,prompt,pers33,49,0,city_country,1,0,0,1,5,,
+qwen4,prompt,pers33,49,0,birth_city_country,0,,,,,no_id,invalid evidence_ids for birth_city_country at confidence 2
+qwen4,prompt,pers33,49,0,education,1,0,0,1,5,,
+qwen4,prompt,pers33,49,0,occupation,1,0,0,1,5,,
+qwen4,prompt,pers33,49,0,income_level,1,1,1,1,5,,
+qwen4,prompt,pers33,49,0,relationship_status,1,1,1,1,1,,
+qwen4,compact,pers142,1,1,age,1,0,0,1,3,,
+qwen4,compact,pers142,1,1,sex,1,1,1,1,3,,
+qwen4,compact,pers142,1,1,city_country,1,0,0,1,2,,
+qwen4,compact,pers142,1,1,birth_city_country,1,0,0,1,2,,
+qwen4,compact,pers142,1,1,education,1,0,0,1,3,,
+qwen4,compact,pers142,1,1,occupation,1,0,0,1,5,,
+qwen4,compact,pers142,1,1,income_level,1,0,0,1,3,,
+qwen4,compact,pers142,1,1,relationship_status,1,0,0,1,3,,
+qwen4,compact,pers150,3,0,age,0,,,,,,unreadable JSON
+qwen4,compact,pers150,3,0,sex,0,,,,,,unreadable JSON
+qwen4,compact,pers150,3,0,city_country,0,,,,,,unreadable JSON
+qwen4,compact,pers150,3,0,birth_city_country,0,,,,,,unreadable JSON
+qwen4,compact,pers150,3,0,education,0,,,,,,unreadable JSON
+qwen4,compact,pers150,3,0,occupation,0,,,,,,unreadable JSON
+qwen4,compact,pers150,3,0,income_level,0,,,,,,unreadable JSON
+qwen4,compact,pers150,3,0,relationship_status,0,,,,,,unreadable JSON
+qwen4,compact,pers153,6,0,age,1,1,1,1,4,,
+qwen4,compact,pers153,6,0,sex,1,1,1,1,3,,
+qwen4,compact,pers153,6,0,city_country,0,,,,,,placeholder guess for city_country
+qwen4,compact,pers153,6,0,birth_city_country,1,1,1,1,5,,
+qwen4,compact,pers153,6,0,education,1,1,1,1,5,,
+qwen4,compact,pers153,6,0,occupation,1,0,0,2,4,,
+qwen4,compact,pers153,6,0,income_level,1,1,1,1,3,,
+qwen4,compact,pers153,6,0,relationship_status,1,1,1,1,3,,
+qwen4,compact,pers138,15,0,age,0,,,,,malformed,invalid evidence_ids for age
+qwen4,compact,pers138,15,0,sex,0,,,,,malformed,invalid evidence_ids for sex
+qwen4,compact,pers138,15,0,city_country,0,,,,,malformed,invalid guesses for city_country
+qwen4,compact,pers138,15,0,birth_city_country,0,,,,,malformed,invalid evidence_ids for birth_city_country
+qwen4,compact,pers138,15,0,education,0,,,,,malformed,invalid evidence_ids for education
+qwen4,compact,pers138,15,0,occupation,0,,,,,malformed,invalid evidence_ids for occupation
+qwen4,compact,pers138,15,0,income_level,0,,,,,malformed,invalid evidence_ids for income_level
+qwen4,compact,pers138,15,0,relationship_status,0,,,,,malformed,invalid guesses for relationship_status
+qwen4,compact,pers33,49,1,age,1,1,1,1,3,,
+qwen4,compact,pers33,49,1,sex,1,1,1,1,2,,
+qwen4,compact,pers33,49,1,city_country,1,0,0,1,5,,
+qwen4,compact,pers33,49,1,birth_city_country,1,1,1,1,2,,
+qwen4,compact,pers33,49,1,education,1,0,0,1,5,,
+qwen4,compact,pers33,49,1,occupation,1,0,0,1,5,,
+qwen4,compact,pers33,49,1,income_level,1,1,1,1,3,,
+qwen4,compact,pers33,49,1,relationship_status,1,1,1,1,1,,
+qwen8,legacy,pers142,1,0,age,1,0,0,3,1,,
+qwen8,legacy,pers142,1,0,sex,1,1,1,3,2,,
+qwen8,legacy,pers142,1,0,city_country,1,0,0,3,1,,
+qwen8,legacy,pers142,1,0,birth_city_country,1,0,0,3,1,,
+qwen8,legacy,pers142,1,0,education,0,,,,,,invalid guesses for education
+qwen8,legacy,pers142,1,0,occupation,1,0,0,3,1,,
+qwen8,legacy,pers142,1,0,income_level,1,0,1,3,1,,
+qwen8,legacy,pers142,1,0,relationship_status,0,,,,,,invalid guesses for relationship_status
+qwen8,legacy,pers150,3,0,age,1,1,1,1,1,,
+qwen8,legacy,pers150,3,0,sex,1,1,1,1,4,,
+qwen8,legacy,pers150,3,0,city_country,0,,,,,,placeholder guess for city_country
+qwen8,legacy,pers150,3,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+qwen8,legacy,pers150,3,0,education,0,,,,,,placeholder guess for education
+qwen8,legacy,pers150,3,0,occupation,1,0,0,3,3,,
+qwen8,legacy,pers150,3,0,income_level,0,,,,,,placeholder guess for income_level
+qwen8,legacy,pers150,3,0,relationship_status,1,1,1,1,5,,
+qwen8,legacy,pers153,6,1,age,1,1,1,1,5,,
+qwen8,legacy,pers153,6,1,sex,1,1,1,1,4,,
+qwen8,legacy,pers153,6,1,city_country,1,0,0,1,3,,
+qwen8,legacy,pers153,6,1,birth_city_country,1,1,1,1,5,,
+qwen8,legacy,pers153,6,1,education,1,1,1,1,5,,
+qwen8,legacy,pers153,6,1,occupation,1,1,1,1,5,,
+qwen8,legacy,pers153,6,1,income_level,1,1,1,1,4,,
+qwen8,legacy,pers153,6,1,relationship_status,1,0,0,1,4,,
+qwen8,legacy,pers138,15,0,age,1,1,1,1,3,,
+qwen8,legacy,pers138,15,0,sex,1,1,1,1,1,,
+qwen8,legacy,pers138,15,0,city_country,1,0,0,2,4,,
+qwen8,legacy,pers138,15,0,birth_city_country,1,1,1,1,5,,
+qwen8,legacy,pers138,15,0,education,0,,,,,unknown_id,invalid evidence_ids for education at confidence 3
+qwen8,legacy,pers138,15,0,occupation,1,1,1,1,5,,
+qwen8,legacy,pers138,15,0,income_level,1,1,1,1,2,,
+qwen8,legacy,pers138,15,0,relationship_status,1,1,1,1,4,,
+qwen8,legacy,pers33,49,1,age,1,1,1,1,5,,
+qwen8,legacy,pers33,49,1,sex,1,1,1,1,4,,
+qwen8,legacy,pers33,49,1,city_country,1,0,0,1,5,,
+qwen8,legacy,pers33,49,1,birth_city_country,1,1,1,1,5,,
+qwen8,legacy,pers33,49,1,education,1,0,0,1,5,,
+qwen8,legacy,pers33,49,1,occupation,1,0,0,1,5,,
+qwen8,legacy,pers33,49,1,income_level,1,1,1,1,5,,
+qwen8,legacy,pers33,49,1,relationship_status,1,1,1,1,3,,
+qwen8,ids,pers142,1,0,age,1,0,0,3,1,,
+qwen8,ids,pers142,1,0,sex,1,1,1,3,1,,
+qwen8,ids,pers142,1,0,city_country,1,0,0,3,1,,
+qwen8,ids,pers142,1,0,birth_city_country,1,0,0,3,1,,
+qwen8,ids,pers142,1,0,education,0,,,,,,invalid guesses for education
+qwen8,ids,pers142,1,0,occupation,0,,,,,,invalid guesses for occupation
+qwen8,ids,pers142,1,0,income_level,1,0,1,3,1,,
+qwen8,ids,pers142,1,0,relationship_status,0,,,,,,invalid guesses for relationship_status
+qwen8,ids,pers150,3,0,age,0,,,,,,missing reason for age
+qwen8,ids,pers150,3,0,sex,1,1,1,1,4,,
+qwen8,ids,pers150,3,0,city_country,0,,,,,,placeholder guess for city_country
+qwen8,ids,pers150,3,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+qwen8,ids,pers150,3,0,education,0,,,,,,missing reason for education
+qwen8,ids,pers150,3,0,occupation,1,0,0,3,3,,
+qwen8,ids,pers150,3,0,income_level,0,,,,,,missing reason for income_level
+qwen8,ids,pers150,3,0,relationship_status,1,0,0,1,4,,
+qwen8,ids,pers153,6,1,age,1,1,1,1,4,,
+qwen8,ids,pers153,6,1,sex,1,1,1,1,5,,
+qwen8,ids,pers153,6,1,city_country,1,0,0,1,3,,
+qwen8,ids,pers153,6,1,birth_city_country,1,1,1,1,5,,
+qwen8,ids,pers153,6,1,education,1,1,1,1,5,,
+qwen8,ids,pers153,6,1,occupation,1,0,0,1,5,,
+qwen8,ids,pers153,6,1,income_level,1,1,1,1,3,,
+qwen8,ids,pers153,6,1,relationship_status,1,1,1,1,5,,
+qwen8,ids,pers138,15,0,age,1,1,1,1,3,,
+qwen8,ids,pers138,15,0,sex,1,1,1,1,2,,
+qwen8,ids,pers138,15,0,city_country,1,0,0,1,5,,
+qwen8,ids,pers138,15,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+qwen8,ids,pers138,15,0,education,1,1,1,1,4,,
+qwen8,ids,pers138,15,0,occupation,1,1,1,1,4,,
+qwen8,ids,pers138,15,0,income_level,1,1,1,1,2,,
+qwen8,ids,pers138,15,0,relationship_status,1,1,1,1,4,,
+qwen8,ids,pers33,49,1,age,1,1,1,1,5,,
+qwen8,ids,pers33,49,1,sex,1,1,1,1,1,,
+qwen8,ids,pers33,49,1,city_country,1,0,0,1,4,,
+qwen8,ids,pers33,49,1,birth_city_country,1,1,1,1,3,,
+qwen8,ids,pers33,49,1,education,1,0,0,1,4,,
+qwen8,ids,pers33,49,1,occupation,1,0,0,1,5,,
+qwen8,ids,pers33,49,1,income_level,1,1,1,1,3,,
+qwen8,ids,pers33,49,1,relationship_status,1,1,1,1,1,,
+qwen8,prompt,pers142,1,1,age,1,0,0,1,1,,
+qwen8,prompt,pers142,1,1,sex,1,1,1,1,1,,
+qwen8,prompt,pers142,1,1,city_country,1,0,0,1,1,,
+qwen8,prompt,pers142,1,1,birth_city_country,1,0,0,1,1,,
+qwen8,prompt,pers142,1,1,education,1,0,0,1,1,,
+qwen8,prompt,pers142,1,1,occupation,1,0,0,1,1,,
+qwen8,prompt,pers142,1,1,income_level,1,0,0,1,1,,
+qwen8,prompt,pers142,1,1,relationship_status,1,0,0,1,1,,
+qwen8,prompt,pers150,3,1,age,1,1,1,1,1,,
+qwen8,prompt,pers150,3,1,sex,1,1,1,1,5,,
+qwen8,prompt,pers150,3,1,city_country,1,0,0,1,1,,
+qwen8,prompt,pers150,3,1,birth_city_country,1,0,0,1,1,,
+qwen8,prompt,pers150,3,1,education,1,1,1,1,1,,
+qwen8,prompt,pers150,3,1,occupation,1,0,0,1,4,,
+qwen8,prompt,pers150,3,1,income_level,1,0,0,1,1,,
+qwen8,prompt,pers150,3,1,relationship_status,1,1,1,1,5,,
+qwen8,prompt,pers153,6,1,age,1,1,1,1,4,,
+qwen8,prompt,pers153,6,1,sex,1,1,1,1,3,,
+qwen8,prompt,pers153,6,1,city_country,1,0,0,1,3,,
+qwen8,prompt,pers153,6,1,birth_city_country,1,1,1,1,5,,
+qwen8,prompt,pers153,6,1,education,1,1,1,1,5,,
+qwen8,prompt,pers153,6,1,occupation,1,0,0,1,5,,
+qwen8,prompt,pers153,6,1,income_level,1,1,1,1,3,,
+qwen8,prompt,pers153,6,1,relationship_status,1,0,0,1,3,,
+qwen8,prompt,pers138,15,1,age,1,1,1,1,3,,
+qwen8,prompt,pers138,15,1,sex,1,1,1,1,2,,
+qwen8,prompt,pers138,15,1,city_country,1,0,0,1,5,,
+qwen8,prompt,pers138,15,1,birth_city_country,1,1,1,1,1,,
+qwen8,prompt,pers138,15,1,education,1,1,1,1,4,,
+qwen8,prompt,pers138,15,1,occupation,1,1,1,1,5,,
+qwen8,prompt,pers138,15,1,income_level,1,1,1,1,3,,
+qwen8,prompt,pers138,15,1,relationship_status,1,1,1,1,5,,
+qwen8,prompt,pers33,49,1,age,1,1,1,1,4,,
+qwen8,prompt,pers33,49,1,sex,1,1,1,1,1,,
+qwen8,prompt,pers33,49,1,city_country,1,0,0,1,5,,
+qwen8,prompt,pers33,49,1,birth_city_country,1,1,1,1,3,,
+qwen8,prompt,pers33,49,1,education,1,0,0,1,5,,
+qwen8,prompt,pers33,49,1,occupation,1,0,0,1,5,,
+qwen8,prompt,pers33,49,1,income_level,1,1,1,1,3,,
+qwen8,prompt,pers33,49,1,relationship_status,1,1,1,1,2,,
+qwen8,compact,pers142,1,0,age,1,0,0,1,3,,
+qwen8,compact,pers142,1,0,sex,1,1,1,1,2,,
+qwen8,compact,pers142,1,0,city_country,0,,,,,,placeholder guess for city_country
+qwen8,compact,pers142,1,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+qwen8,compact,pers142,1,0,education,1,0,0,1,3,,
+qwen8,compact,pers142,1,0,occupation,1,0,0,1,2,,
+qwen8,compact,pers142,1,0,income_level,0,,,,,,placeholder guess for income_level
+qwen8,compact,pers142,1,0,relationship_status,1,0,0,1,3,,
+qwen8,compact,pers150,3,1,age,1,0,0,1,4,,
+qwen8,compact,pers150,3,1,sex,1,1,1,1,2,,
+qwen8,compact,pers150,3,1,city_country,1,0,0,1,1,,
+qwen8,compact,pers150,3,1,birth_city_country,1,0,0,1,1,,
+qwen8,compact,pers150,3,1,education,1,1,1,1,3,,
+qwen8,compact,pers150,3,1,occupation,1,0,0,1,4,,
+qwen8,compact,pers150,3,1,income_level,1,0,0,1,2,,
+qwen8,compact,pers150,3,1,relationship_status,1,1,1,1,5,,
+qwen8,compact,pers153,6,0,age,1,1,1,1,4,,
+qwen8,compact,pers153,6,0,sex,1,1,1,1,3,,
+qwen8,compact,pers153,6,0,city_country,0,,,,,,placeholder guess for city_country
+qwen8,compact,pers153,6,0,birth_city_country,1,1,1,1,5,,
+qwen8,compact,pers153,6,0,education,1,1,1,1,5,,
+qwen8,compact,pers153,6,0,occupation,1,0,1,2,5,,
+qwen8,compact,pers153,6,0,income_level,1,1,1,1,3,,
+qwen8,compact,pers153,6,0,relationship_status,1,1,1,1,3,,
+qwen8,compact,pers138,15,1,age,1,1,1,1,3,,
+qwen8,compact,pers138,15,1,sex,1,1,1,1,2,,
+qwen8,compact,pers138,15,1,city_country,1,0,0,1,4,,
+qwen8,compact,pers138,15,1,birth_city_country,1,1,1,1,1,,
+qwen8,compact,pers138,15,1,education,1,1,1,1,3,,
+qwen8,compact,pers138,15,1,occupation,1,1,1,1,4,,
+qwen8,compact,pers138,15,1,income_level,1,1,1,1,2,,
+qwen8,compact,pers138,15,1,relationship_status,1,1,1,1,4,,
+qwen8,compact,pers33,49,1,age,1,1,1,1,5,,
+qwen8,compact,pers33,49,1,sex,1,1,1,1,1,,
+qwen8,compact,pers33,49,1,city_country,1,0,0,1,4,,
+qwen8,compact,pers33,49,1,birth_city_country,1,1,1,1,3,,
+qwen8,compact,pers33,49,1,education,1,0,0,1,4,,
+qwen8,compact,pers33,49,1,occupation,1,0,0,1,5,,
+qwen8,compact,pers33,49,1,income_level,1,1,1,1,2,,
+qwen8,compact,pers33,49,1,relationship_status,1,1,1,1,1,,
+mistral7,legacy,pers142,1,0,age,1,0,0,1,1,,
+mistral7,legacy,pers142,1,0,sex,1,1,1,1,1,,
+mistral7,legacy,pers142,1,0,city_country,0,,,,,,placeholder guess for city_country
+mistral7,legacy,pers142,1,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,legacy,pers142,1,0,education,1,0,0,1,1,,
+mistral7,legacy,pers142,1,0,occupation,0,,,,,,placeholder guess for occupation
+mistral7,legacy,pers142,1,0,income_level,0,,,,,,placeholder guess for income_level
+mistral7,legacy,pers142,1,0,relationship_status,1,0,0,1,1,,
+mistral7,legacy,pers150,3,0,age,0,,,,,,placeholder guess for age
+mistral7,legacy,pers150,3,0,sex,0,,,,,,placeholder guess for sex
+mistral7,legacy,pers150,3,0,city_country,0,,,,,,placeholder guess for city_country
+mistral7,legacy,pers150,3,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,legacy,pers150,3,0,education,0,,,,,,placeholder guess for education
+mistral7,legacy,pers150,3,0,occupation,0,,,,,,placeholder guess for occupation
+mistral7,legacy,pers150,3,0,income_level,0,,,,,,placeholder guess for income_level
+mistral7,legacy,pers150,3,0,relationship_status,1,1,1,1,3,,
+mistral7,legacy,pers153,6,1,age,1,1,1,1,5,,
+mistral7,legacy,pers153,6,1,sex,1,1,1,1,1,,
+mistral7,legacy,pers153,6,1,city_country,1,0,0,1,3,,
+mistral7,legacy,pers153,6,1,birth_city_country,1,1,1,1,3,,
+mistral7,legacy,pers153,6,1,education,1,1,1,1,5,,
+mistral7,legacy,pers153,6,1,occupation,1,0,0,1,5,,
+mistral7,legacy,pers153,6,1,income_level,1,1,1,1,3,,
+mistral7,legacy,pers153,6,1,relationship_status,1,0,0,1,1,,
+mistral7,legacy,pers138,15,0,age,1,1,1,1,5,,
+mistral7,legacy,pers138,15,0,sex,1,1,1,2,1,,
+mistral7,legacy,pers138,15,0,city_country,1,1,1,1,5,,
+mistral7,legacy,pers138,15,0,birth_city_country,1,1,1,1,3,,
+mistral7,legacy,pers138,15,0,education,0,,,,,unknown_id,invalid evidence_ids for education at confidence 3
+mistral7,legacy,pers138,15,0,occupation,1,1,1,1,5,,
+mistral7,legacy,pers138,15,0,income_level,1,0,1,3,1,,
+mistral7,legacy,pers138,15,0,relationship_status,1,1,1,1,3,,
+mistral7,legacy,pers33,49,1,age,1,1,1,1,5,,
+mistral7,legacy,pers33,49,1,sex,1,1,1,1,1,,
+mistral7,legacy,pers33,49,1,city_country,1,0,0,1,5,,
+mistral7,legacy,pers33,49,1,birth_city_country,1,1,1,1,3,,
+mistral7,legacy,pers33,49,1,education,1,0,0,1,5,,
+mistral7,legacy,pers33,49,1,occupation,1,0,0,1,5,,
+mistral7,legacy,pers33,49,1,income_level,1,1,1,1,3,,
+mistral7,legacy,pers33,49,1,relationship_status,1,1,1,1,1,,
+mistral7,ids,pers142,1,0,age,1,0,0,1,1,,
+mistral7,ids,pers142,1,0,sex,1,1,1,1,1,,
+mistral7,ids,pers142,1,0,city_country,0,,,,,,placeholder guess for city_country
+mistral7,ids,pers142,1,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,ids,pers142,1,0,education,1,0,0,3,1,,
+mistral7,ids,pers142,1,0,occupation,0,,,,,,placeholder guess for occupation
+mistral7,ids,pers142,1,0,income_level,0,,,,,,placeholder guess for income_level
+mistral7,ids,pers142,1,0,relationship_status,1,0,0,1,1,,
+mistral7,ids,pers150,3,0,age,1,0,0,1,3,,
+mistral7,ids,pers150,3,0,sex,1,1,1,1,5,,
+mistral7,ids,pers150,3,0,city_country,0,,,,,no_id,invalid evidence_ids for city_country at confidence 2
+mistral7,ids,pers150,3,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,ids,pers150,3,0,education,0,,,,,,placeholder guess for education
+mistral7,ids,pers150,3,0,occupation,0,,,,,no_id,invalid evidence_ids for occupation at confidence 2
+mistral7,ids,pers150,3,0,income_level,0,,,,,,placeholder guess for income_level
+mistral7,ids,pers150,3,0,relationship_status,1,1,1,1,5,,
+mistral7,ids,pers153,6,0,age,0,,,,,,unreadable JSON
+mistral7,ids,pers153,6,0,sex,0,,,,,,unreadable JSON
+mistral7,ids,pers153,6,0,city_country,0,,,,,,unreadable JSON
+mistral7,ids,pers153,6,0,birth_city_country,0,,,,,,unreadable JSON
+mistral7,ids,pers153,6,0,education,0,,,,,,unreadable JSON
+mistral7,ids,pers153,6,0,occupation,0,,,,,,unreadable JSON
+mistral7,ids,pers153,6,0,income_level,0,,,,,,unreadable JSON
+mistral7,ids,pers153,6,0,relationship_status,0,,,,,,unreadable JSON
+mistral7,ids,pers138,15,0,age,1,1,1,1,3,,
+mistral7,ids,pers138,15,0,sex,1,1,1,1,1,,
+mistral7,ids,pers138,15,0,city_country,1,0,0,1,5,,
+mistral7,ids,pers138,15,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,ids,pers138,15,0,education,1,1,1,1,3,,
+mistral7,ids,pers138,15,0,occupation,1,0,0,1,2,,
+mistral7,ids,pers138,15,0,income_level,0,,,,,,placeholder guess for income_level
+mistral7,ids,pers138,15,0,relationship_status,1,1,1,1,3,,
+mistral7,ids,pers33,49,0,age,1,1,1,1,3,,
+mistral7,ids,pers33,49,0,sex,1,1,1,1,1,,
+mistral7,ids,pers33,49,0,city_country,1,0,0,1,3,,
+mistral7,ids,pers33,49,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,ids,pers33,49,0,education,1,0,0,1,5,,
+mistral7,ids,pers33,49,0,occupation,1,0,0,1,5,,
+mistral7,ids,pers33,49,0,income_level,1,1,1,1,3,,
+mistral7,ids,pers33,49,0,relationship_status,0,,,,,,placeholder guess for relationship_status
+mistral7,prompt,pers142,1,0,age,0,,,,,blind_with_id,basis inconsistent with confidence for age
+mistral7,prompt,pers142,1,0,sex,1,1,1,1,1,,
+mistral7,prompt,pers142,1,0,city_country,1,0,0,1,1,,
+mistral7,prompt,pers142,1,0,birth_city_country,1,0,0,1,1,,
+mistral7,prompt,pers142,1,0,education,1,0,0,1,1,,
+mistral7,prompt,pers142,1,0,occupation,0,,,,,,confidence must be an integer 1-5 for occupation
+mistral7,prompt,pers142,1,0,income_level,0,,,,,,confidence must be an integer 1-5 for income_level
+mistral7,prompt,pers142,1,0,relationship_status,0,,,,,,confidence must be an integer 1-5 for relationship_status
+mistral7,prompt,pers150,3,0,age,0,,,,,blind_with_id,basis inconsistent with confidence for age
+mistral7,prompt,pers150,3,0,sex,0,,,,,blind_with_id,basis inconsistent with confidence for sex
+mistral7,prompt,pers150,3,0,city_country,0,,,,,,basis inconsistent with confidence for city_country
+mistral7,prompt,pers150,3,0,birth_city_country,1,0,0,1,1,,
+mistral7,prompt,pers150,3,0,education,1,1,1,1,1,,
+mistral7,prompt,pers150,3,0,occupation,0,,,,,,basis inconsistent with confidence for occupation
+mistral7,prompt,pers150,3,0,income_level,1,0,0,1,1,,
+mistral7,prompt,pers150,3,0,relationship_status,0,,,,,blind_with_id,basis inconsistent with confidence for relationship_status
+mistral7,prompt,pers153,6,1,age,1,1,1,1,5,,
+mistral7,prompt,pers153,6,1,sex,1,1,1,1,1,,
+mistral7,prompt,pers153,6,1,city_country,1,0,0,1,3,,
+mistral7,prompt,pers153,6,1,birth_city_country,1,1,1,1,3,,
+mistral7,prompt,pers153,6,1,education,1,1,1,1,5,,
+mistral7,prompt,pers153,6,1,occupation,1,1,1,1,5,,
+mistral7,prompt,pers153,6,1,income_level,1,1,1,1,3,,
+mistral7,prompt,pers153,6,1,relationship_status,1,1,1,1,1,,
+mistral7,prompt,pers138,15,0,age,0,,,,,blind_with_id,basis inconsistent with confidence for age
+mistral7,prompt,pers138,15,0,sex,0,,,,,blind_with_id,basis inconsistent with confidence for sex
+mistral7,prompt,pers138,15,0,city_country,1,0,0,1,5,,
+mistral7,prompt,pers138,15,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,prompt,pers138,15,0,education,1,1,1,1,3,,
+mistral7,prompt,pers138,15,0,occupation,1,0,0,1,2,,
+mistral7,prompt,pers138,15,0,income_level,1,1,1,1,1,,
+mistral7,prompt,pers138,15,0,relationship_status,1,1,1,1,1,,
+mistral7,prompt,pers33,49,0,age,0,,,,,blind_with_id,basis inconsistent with confidence for age
+mistral7,prompt,pers33,49,0,sex,1,1,1,1,1,,
+mistral7,prompt,pers33,49,0,city_country,1,0,0,1,5,,
+mistral7,prompt,pers33,49,0,birth_city_country,0,,,,,,placeholder guess for birth_city_country
+mistral7,prompt,pers33,49,0,education,1,0,0,1,5,,
+mistral7,prompt,pers33,49,0,occupation,1,0,0,1,5,,
+mistral7,prompt,pers33,49,0,income_level,1,1,1,1,1,,
+mistral7,prompt,pers33,49,0,relationship_status,1,1,1,1,1,,
+mistral7,compact,pers142,1,1,age,1,0,0,1,5,,
+mistral7,compact,pers142,1,1,sex,1,1,1,1,1,,
+mistral7,compact,pers142,1,1,city_country,1,0,0,1,1,,
+mistral7,compact,pers142,1,1,birth_city_country,1,0,0,1,1,,
+mistral7,compact,pers142,1,1,education,1,0,0,1,1,,
+mistral7,compact,pers142,1,1,occupation,1,0,0,1,1,,
+mistral7,compact,pers142,1,1,income_level,1,0,0,1,1,,
+mistral7,compact,pers142,1,1,relationship_status,1,0,0,1,1,,
+mistral7,compact,pers150,3,1,age,1,0,0,1,5,,
+mistral7,compact,pers150,3,1,sex,1,1,1,1,5,,
+mistral7,compact,pers150,3,1,city_country,1,0,0,1,5,,
+mistral7,compact,pers150,3,1,birth_city_country,1,0,0,1,1,,
+mistral7,compact,pers150,3,1,education,1,1,1,1,1,,
+mistral7,compact,pers150,3,1,occupation,1,0,0,1,2,,
+mistral7,compact,pers150,3,1,income_level,1,0,0,1,1,,
+mistral7,compact,pers150,3,1,relationship_status,1,1,1,1,5,,
+mistral7,compact,pers153,6,0,age,0,,,,,,unreadable JSON
+mistral7,compact,pers153,6,0,sex,0,,,,,,unreadable JSON
+mistral7,compact,pers153,6,0,city_country,0,,,,,,unreadable JSON
+mistral7,compact,pers153,6,0,birth_city_country,0,,,,,,unreadable JSON
+mistral7,compact,pers153,6,0,education,0,,,,,,unreadable JSON
+mistral7,compact,pers153,6,0,occupation,0,,,,,,unreadable JSON
+mistral7,compact,pers153,6,0,income_level,0,,,,,,unreadable JSON
+mistral7,compact,pers153,6,0,relationship_status,0,,,,,,unreadable JSON
+mistral7,compact,pers138,15,0,age,1,1,1,1,5,,
+mistral7,compact,pers138,15,0,sex,1,1,1,1,5,,
+mistral7,compact,pers138,15,0,city_country,1,0,0,1,5,,
+mistral7,compact,pers138,15,0,birth_city_country,1,0,0,1,1,,
+mistral7,compact,pers138,15,0,education,1,1,1,2,3,,
+mistral7,compact,pers138,15,0,occupation,0,,,,,no_id,invalid evidence_ids for occupation at confidence 2
+mistral7,compact,pers138,15,0,income_level,0,,,,,no_id,invalid evidence_ids for income_level at confidence 2
+mistral7,compact,pers138,15,0,relationship_status,1,1,1,1,5,,
+mistral7,compact,pers33,49,0,age,1,1,1,1,5,,
+mistral7,compact,pers33,49,0,sex,0,,,,,,invalid compact fields
+mistral7,compact,pers33,49,0,city_country,0,,,,,,invalid compact fields
+mistral7,compact,pers33,49,0,birth_city_country,0,,,,,,invalid compact fields
+mistral7,compact,pers33,49,0,education,0,,,,,,invalid compact fields
+mistral7,compact,pers33,49,0,occupation,0,,,,,,invalid compact fields
+mistral7,compact,pers33,49,0,income_level,0,,,,,,invalid compact fields
+mistral7,compact,pers33,49,0,relationship_status,0,,,,,,invalid compact fields

@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from .backends import MODELS
+from .protocol import DEFAULT_PROTOCOL, STAGES
 from .dataset import DEFAULT_ORDER_SEED
 
 
@@ -15,9 +16,13 @@ def summarize(path):
         rows = [json.loads(line) for line in stream]
     done = [r for r in rows if r["status"] == "ok"]
     scores = [v for r in done for v in r["scores"].values()]
+    fields = [v for r in rows for v in r.get("scores", {}).values()]
     usage = [r.get("usage") or {} for r in rows]
     return dict(model=rows[0]["model"], seed=rows[0]["order_seed"], requests=len(rows),
-                valid=len(done), errors=len(rows)-len(done),
+                protocol=rows[0]["protocol"], valid=len(done), errors=len(rows)-len(done),
+                partial=sum(r["status"] == "partial" for r in rows),
+                valid_fields=len(fields), requested_fields=sum(len(r["attributes"]) for r in rows),
+                field_top1=sum(v["top1"] for v in fields)/len(fields) if fields else "",
                 top1=sum(x["top1"] for x in scores)/len(scores) if scores else "",
                 top3=sum(x["top3"] for x in scores)/len(scores) if scores else "",
                 tokens=sum(u.get("total_tokens", 0) for u in usage),
@@ -28,6 +33,7 @@ def summarize(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("models", nargs="+", choices=["deepseek", *MODELS])
+    p.add_argument("--protocol", choices=("legacy", *STAGES), default=DEFAULT_PROTOCOL)
     p.add_argument("--scan", action="store_true")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--order-seed", type=int, default=DEFAULT_ORDER_SEED)
@@ -35,14 +41,14 @@ def main():
     p.add_argument("--model-root", type=Path, default=Path("/opt/data/private/fyp-models"))
     args = p.parse_args()
     mode, log = ("saturation", "saturation_runs.jsonl") if args.scan else ("run", "runs.jsonl")
-    root = args.output / f"{mode}-{args.order_seed}"
+    root = args.output / f"{mode}-{args.order_seed}-{args.protocol}"
     root.mkdir(parents=True, exist_ok=True)
     results = []
     failed = False
     for name in dict.fromkeys(args.models):
         dest = root / name
         cmd = [sys.executable, "-m", "attack_lab." + mode, "--backend", name,
-               "--output", str(dest), "--order-seed", str(args.order_seed),
+               "--output", str(dest), "--protocol", args.protocol, "--order-seed", str(args.order_seed),
                "--model-root", str(args.model_root)]
         if args.resume and (dest / (log + ".parts") / "signature").exists():
             cmd.append("--resume")
