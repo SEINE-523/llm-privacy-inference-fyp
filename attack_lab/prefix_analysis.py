@@ -6,7 +6,7 @@ from pathlib import Path
 from . import run
 from .backends import digest
 from .prefix_pilot import IDS
-from .protocol import prepare, validate
+from .protocol import prepare, recover_prompt, validate
 
 ROOT = Path("results/prefix5")
 MODELS = ("deepseek", "qwen8")
@@ -50,13 +50,8 @@ def audit(person, model, sensitivity):
             seconds += x["seconds"]
         versions.add((x["model"], x["revision"]))
         if sensitivity and errors and readable:
-            obj = json.loads(run._strip_fenced_json(x["raw_response"]))
-            for key in errors:
-                item = obj.get(key)
-                if isinstance(item, dict) and item.get("guesses") and "abstain" not in item:
-                    item["abstain"] = False
-            good, errors, _ = validate(json.dumps(obj), aliases, attrs, "prompt",
-                                       run.parse_prediction, run._strip_fenced_json)
+            (good, errors, _), _ = recover_prompt(
+                x["raw_response"], aliases, attrs, run.parse_prediction, run._strip_fenced_json)
             scores = run.score(good, person["labels"], attributes=tuple(good))
         complete += int(not errors)
         row = {a: (scores[a]["top1"], good[a]["confidence"]) for a in good}

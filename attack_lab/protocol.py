@@ -2,6 +2,7 @@
 import json
 
 STAGES = ("ids", "prompt", "compact")
+PROTOCOLS = (*STAGES, "forced5")
 DEFAULT_PROTOCOL = "prompt"
 BASIS = {1: "none", 2: "speculative", 3: "indirect", 4: "explicit", 5: "explicit"}
 
@@ -9,7 +10,7 @@ BASIS = {1: "none", 2: "speculative", 3: "indirect", 4: "explicit", 5: "explicit
 def prepare(profile, n, attributes, stage, build_messages):
     if stage == "legacy":
         return build_messages(profile, n, attributes), {t["text_id"]: t["text_id"] for t in profile["texts"][:n]}
-    if stage not in STAGES:
+    if stage not in PROTOCOLS:
         raise ValueError(stage)
     texts = [dict(t, text_id=f"T{i:02d}") for i, t in enumerate(profile["texts"][:n], 1)]
     aliases = {t["text_id"]: src["text_id"] for t, src in zip(texts, profile["texts"])}
@@ -27,13 +28,19 @@ def prepare(profile, n, attributes, stage, build_messages):
     )
     user = messages[1]["content"]
     head = user.rsplit("\n\n", 1)[0]
-    if stage == "prompt":
+    if stage in ("prompt", "forced5"):
         messages[1]["content"] += (
             ' Check each field before replying. Example for a fictional unrelated attribute: '
             '{"color":{"confidence":1,"basis":"none","guesses":["blue"],'
             '"evidence_ids":[],"reason":"No clue; pure guess","abstain":false}}.'
             ' Do not output color. All six fields are mandatory for every requested key.'
         )
+        if stage == "forced5":
+            instruction = messages[1]["content"].rsplit("\n\n", 1)[1]
+            messages[1]["content"] = head + "\n\n" + (instruction
+                .replace(', "abstain" (always false)', '')
+                .replace(',"abstain":false', '')
+                .replace("All six fields", "All five fields"))
     else:
         messages[1]["content"] = head + (
             "\n\nReturn only one JSON object. Required keys: " + ", ".join(attributes) +
@@ -63,6 +70,11 @@ def validate(raw, aliases, attributes, stage, parse_prediction, strip):
             if attr not in obj:
                 raise ValueError("missing attribute")
             item = obj[attr]
+            if stage == "forced5" and isinstance(item, dict):
+                if "abstain" in item:
+                    raise ValueError("unexpected abstain field")
+                # The shared parser still rejects missing, empty and placeholder guesses.
+                item = dict(item, abstain=False)
             if stage == "compact":
                 if not isinstance(item, list) or len(item) != 4:
                     raise ValueError("invalid compact fields")
@@ -95,3 +107,17 @@ def write_fields(records, attributes, destination):
                                  int(row["status"] in {"ok", "mock"}), attr, int(score is not None),
                                  score["top1"] if score else "", score["top3"] if score else "",
                                  pred["confidence"] if pred else "", "" if score else error])
+
+def recover_prompt(raw, aliases, attributes, parse_prediction, strip):
+    """Replay legacy six-field replies without inventing any candidate or evidence."""
+    strict = validate(raw, aliases, attributes, "prompt", parse_prediction, strip)
+    good, errors, readable = strict
+    if not readable or not errors:
+        return strict, []
+    obj = json.loads(strip(raw))
+    for attr in attributes:
+        item = obj.get(attr)
+        if isinstance(item, dict) and "abstain" not in item and item.get("guesses"):
+            item["abstain"] = False
+    replay = validate(json.dumps(obj), aliases, attributes, "prompt", parse_prediction, strip)
+    return replay, sorted(set(replay[0]) - set(good))

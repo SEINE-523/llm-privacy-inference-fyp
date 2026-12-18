@@ -5,7 +5,7 @@ import os
 import time
 from pathlib import Path
 
-from .protocol import STAGES, DEFAULT_PROTOCOL, validate
+from .protocol import PROTOCOLS, DEFAULT_PROTOCOL, validate
 
 MODELS = {
     "qwen17": "Qwen/Qwen3-1.7B",
@@ -65,7 +65,7 @@ class LocalModel:
 
 
 def add_options(parser):
-    parser.add_argument("--protocol", choices=("legacy", *STAGES), default=DEFAULT_PROTOCOL)
+    parser.add_argument("--protocol", choices=("legacy", *PROTOCOLS), default=DEFAULT_PROTOCOL)
     parser.add_argument("--backend", choices=["deepseek", *MODELS], default="deepseek")
     parser.add_argument("--model-root", type=Path, default=Path("/opt/data/private/fyp-models"))
     parser.add_argument("--resume", action="store_true", help="Reuse validated checkpoints in --output")
@@ -127,6 +127,9 @@ class Engine:
         try:
             if self.mock:
                 mock = self.mock_reply(attributes)
+                if record["protocol"] == "forced5":
+                    mock = {a: {k: v for k, v in item.items() if k != "abstain"}
+                            for a, item in mock.items()}
                 if record["protocol"] == "compact":
                     mock = {a: [v["confidence"], v["guesses"], v["evidence_ids"], v["reason"]]
                             for a, v in mock.items()}

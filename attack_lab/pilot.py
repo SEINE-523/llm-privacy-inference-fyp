@@ -16,6 +16,8 @@ def main():
     p.add_argument("--output", type=Path, default=Path("results/pilot5_v2"))
     p.add_argument("--settings", type=Path, default=run.ROOT / "settings.json")
     p.add_argument("--model-root", type=Path, default=Path("/opt/data/private/fyp-models"))
+    p.add_argument("--forced5-check", action="store_true",
+                   help="Only replay the five prefixes with omitted abstain fields")
     args = p.parse_args()
     args.mock = False
     engine = Engine(args, p, run.call_deepseek, run.mock_reply, run.DEFAULT_MODEL)
@@ -28,34 +30,38 @@ def main():
         engine.local = LocalModel(engine.directory, args.backend == "mistral7")
     folder = args.output / args.backend
     folder.mkdir(parents=True, exist_ok=True)
-    for stage in STAGES:
-        for person in people:
-            pid = person["profile_id"]
-            dest = folder / f"{stage}-{pid}.json"
-            n = len(person["texts"])
-            messages, aliases = prepare(person, n, attrs, stage, run.build_messages)
-            signature = digest([messages, engine.name, engine.revision, aliases, person["labels"]])
-            if dest.exists():
-                if json.loads(dest.read_text(encoding="utf8"))["signature"] != signature:
-                    raise ValueError("Inconsistent pilot checkpoint")
-                continue
-            start = monotonic()
-            if engine.local is None:
-                raw, usage, _ = run.call_deepseek(messages, engine.settings, attrs)
-            else:
-                raw, usage, _ = engine.local(messages)
-            seconds = round(monotonic() - start, 3)
-            good, errors, readable = validate(raw, aliases, attrs, stage, run.parse_prediction,
-                                               run._strip_fenced_json)
-            scores = run.score(good, person["labels"], attributes=tuple(good))
-            record = dict(stage=stage, profile_id=pid, n=n, model=engine.name, revision=engine.revision,
-                          signature=signature, messages=messages, aliases=aliases, usage=usage,
-                          raw_response=raw, prediction=good, errors=errors, scores=scores,
-                          readable=readable, strict=not errors, seconds=seconds, order_seed=42)
-            tmp = dest.with_suffix(".tmp")
-            tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf8")
-            tmp.replace(dest)
-            print(stage, pid, len(good), seconds, flush=True)
+    if args.forced5_check:
+        cases = [("forced5", by_id[pid], n) for pid, n in
+                 [("pers153", 2), ("pers33", 40), ("pers33", 41), ("pers33", 46), ("pers33", 47)]]
+    else:
+        cases = [(stage, person, len(person["texts"])) for stage in STAGES for person in people]
+    for stage, person, n in cases:
+        pid = person["profile_id"]
+        suffix = f"-{n:02}" if args.forced5_check else ""
+        dest = folder / f"{stage}-{pid}{suffix}.json"
+        messages, aliases = prepare(person, n, attrs, stage, run.build_messages)
+        signature = digest([messages, engine.name, engine.revision, aliases, person["labels"]])
+        if dest.exists():
+            if json.loads(dest.read_text(encoding="utf8"))["signature"] != signature:
+                raise ValueError("Inconsistent pilot checkpoint")
+            continue
+        start = monotonic()
+        if engine.local is None:
+            raw, usage, _ = run.call_deepseek(messages, engine.settings, attrs)
+        else:
+            raw, usage, _ = engine.local(messages)
+        seconds = round(monotonic() - start, 3)
+        good, errors, readable = validate(raw, aliases, attrs, stage, run.parse_prediction,
+                                           run._strip_fenced_json)
+        scores = run.score(good, person["labels"], attributes=tuple(good))
+        record = dict(stage=stage, profile_id=pid, n=n, model=engine.name, revision=engine.revision,
+                      signature=signature, messages=messages, aliases=aliases, usage=usage,
+                      raw_response=raw, prediction=good, errors=errors, scores=scores,
+                      readable=readable, strict=not errors, seconds=seconds, order_seed=42)
+        tmp = dest.with_suffix(".tmp")
+        tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf8")
+        tmp.replace(dest)
+        print(stage, pid, len(good), seconds, flush=True)
 
 
 if __name__ == "__main__":

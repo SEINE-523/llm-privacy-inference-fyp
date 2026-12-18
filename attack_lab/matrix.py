@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 from .backends import MODELS
-from .protocol import DEFAULT_PROTOCOL, STAGES
+from .protocol import DEFAULT_PROTOCOL, PROTOCOLS
 from .dataset import DEFAULT_ORDER_SEED
 
 
@@ -33,7 +33,7 @@ def summarize(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("models", nargs="+", choices=["deepseek", *MODELS])
-    p.add_argument("--protocol", choices=("legacy", *STAGES), default=DEFAULT_PROTOCOL)
+    p.add_argument("--protocol", choices=("legacy", *PROTOCOLS), default=DEFAULT_PROTOCOL)
     p.add_argument("--scan", action="store_true")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--order-seed", type=int, default=DEFAULT_ORDER_SEED)

@@ -41,3 +41,11 @@ deepseek-flash 的 74 份记录含 69 次新请求（112,574 tokens，调用耗�
 [严格轨迹](deepseek_people.csv) · [逐步上下界](deepseek_points.csv) · [置信度](deepseek_confidence.csv) · [敏感性轨迹](deepseek_sensitivity_people.csv) · [敏感性逐步结果](deepseek_sensitivity_points.csv) · [敏感性置信度](deepseek_sensitivity_confidence.csv)
 
 possible 和 confirmed 分别按缺失全对和缺失全错计算首次可达轮次。两者相等且非空时可确定首次轮次。连续两轮取起始轮次。逐步表的 correct 为已确认命中数，upper 为包含缺失的上界。
+
+## 五字段格式专项复测
+
+新增可选协议 `--protocol forced5`。模型仅输出 confidence、basis、guesses、evidence_ids、reason。程序负责生成内部 abstain=false，仍严格拒绝空猜测、占位词、额外字段及无效引用。旧版 prompt 继续用于双模型前缀对照，默认值保持不变。
+
+- 离线转换 74 份 DeepSeek 前缀与 5 份 Qwen3-8B 全文历史回复，移除冗余标记后，79 份解析结果均与旧版复核一致。这是兼容性测试。
+- 使用 `python -m attack_lab.pilot deepseek --forced5-check --output results/forced5` 单独复测原来缺字段的 pers153 第 2 条及 pers33 第 40、41、46、47 条。5 次新回复全部通过，40 项均有效，首选命中 27 项，合计 10,456 tokens。旧回复和评分保留。
+- 这五个前缀特意选自失败案例，涉及两人。不能据此估计总体合规率或准确率改善。Qwen 尚未做五字段真实推理。
