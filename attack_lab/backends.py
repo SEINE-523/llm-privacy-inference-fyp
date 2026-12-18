@@ -127,7 +127,7 @@ class Engine:
         try:
             if self.mock:
                 mock = self.mock_reply(attributes)
-                if record["protocol"] == "forced5":
+                if record["protocol"] in ("forced5", "guided5", "checked5"):
                     mock = {a: {k: v for k, v in item.items() if k != "abstain"}
                             for a, item in mock.items()}
                 if record["protocol"] == "compact":

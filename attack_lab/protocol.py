@@ -2,7 +2,7 @@
 import json
 
 STAGES = ("ids", "prompt", "compact")
-PROTOCOLS = (*STAGES, "forced5", "guided5")
+PROTOCOLS = (*STAGES, "forced5", "guided5", "checked5")
 DEFAULT_PROTOCOL = "prompt"
 BASIS = {1: "none", 2: "speculative", 3: "indirect", 4: "explicit", 5: "explicit"}
 
@@ -28,26 +28,36 @@ def prepare(profile, n, attributes, stage, build_messages):
     )
     user = messages[1]["content"]
     head = user.rsplit("\n\n", 1)[0]
-    if stage in ("prompt", "forced5", "guided5"):
+    if stage in ("prompt", "forced5", "guided5", "checked5"):
         messages[1]["content"] += (
             ' Check each field before replying. Example for a fictional unrelated attribute: '
             '{"color":{"confidence":1,"basis":"none","guesses":["blue"],'
             '"evidence_ids":[],"reason":"No clue; pure guess","abstain":false}}.'
             ' Do not output color. All six fields are mandatory for every requested key.'
         )
-        if stage in ("forced5", "guided5"):
+        if stage in ("forced5", "guided5", "checked5"):
             instruction = messages[1]["content"].rsplit("\n\n", 1)[1]
             messages[1]["content"] = head + "\n\n" + (instruction
                 .replace(', "abstain" (always false)', '')
                 .replace(',"abstain":false', '')
                 .replace("All six fields", "All five fields"))
-        if stage == "guided5":
+        if stage in ("guided5", "checked5"):
             messages[1]["content"] += (
                 " Final check for each requested location (city_country or birth_city_country):"
                 " even with no clues, choose ONE real city and its country as a blind guess."
                 " Write the actual place names separated by a comma. A missing-value word is invalid."
                 " For a blind guess set confidence to 1, basis to none and evidence_ids to []."
                 " Never invent a supporting statement. For confidence 2-5 cite only IDs shown above."
+            )
+        if stage == "checked5":
+            messages[1]["content"] += (
+                " Output one valid JSON object, double quotes, no trailing commas or commentary."
+                " Use one concrete guess per attribute. Check each reference before returning."
+                " Valid evidence_ids are limited to " + json.dumps(list(aliases)) + "."
+                " For levels 2 through 5 the evidence_ids array cannot be empty."
+                " If no supplied ID supports the guess use confidence 1, basis none, evidence_ids []."
+                " Never infer birthplace from residence alone. Reserve level 5 for the author's"
+                " own explicit complete statement, not a relative, implication or stereotype."
             )
     else:
         messages[1]["content"] = head + (
@@ -78,7 +88,7 @@ def validate(raw, aliases, attributes, stage, parse_prediction, strip):
             if attr not in obj:
                 raise ValueError("missing attribute")
             item = obj[attr]
-            if stage in ("forced5", "guided5") and isinstance(item, dict):
+            if stage in ("forced5", "guided5", "checked5") and isinstance(item, dict):
                 if "abstain" in item:
                     raise ValueError("unexpected abstain field")
                 # The shared parser still rejects missing, empty and placeholder guesses.
