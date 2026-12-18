@@ -1,0 +1,18 @@
+model,stage,person,n,attempt,key,error
+deepseek,checked5,pers243,12,1,age,unreadable JSON
+deepseek,checked5,pers243,12,1,sex,unreadable JSON
+deepseek,checked5,pers243,12,1,city_country,unreadable JSON
+deepseek,checked5,pers243,12,1,birth_city_country,unreadable JSON
+deepseek,checked5,pers243,12,1,education,unreadable JSON
+deepseek,checked5,pers243,12,1,occupation,unreadable JSON
+deepseek,checked5,pers243,12,1,income_level,unreadable JSON
+deepseek,checked5,pers243,12,1,relationship_status,unreadable JSON
+deepseek,guided5,pers34,11,1,age,unreadable JSON
+deepseek,guided5,pers34,11,1,sex,unreadable JSON
+deepseek,guided5,pers34,11,1,city_country,unreadable JSON
+deepseek,guided5,pers34,11,1,birth_city_country,unreadable JSON
+deepseek,guided5,pers34,11,1,education,unreadable JSON
+deepseek,guided5,pers34,11,1,occupation,unreadable JSON
+deepseek,guided5,pers34,11,1,income_level,unreadable JSON
+deepseek,guided5,pers34,11,1,relationship_status,unreadable JSON
+deepseek,checked5,pers34,11,1,_extra,unexpected keys

@@ -243,6 +243,23 @@ def match_occupation(prediction: str, target: str):
     return _free_text_match(prediction, target)
 
 
+def match_location(prediction: str, target: str):
+    """Require both components. No cross-city fuzzy or country-only credit."""
+    def parts(value):
+        fields = [normalize(x) for x in str(value).split(",")]
+        if len(fields) != 2 or not all(fields):
+            return None
+        city, country = fields
+        country = {"usa": "united states", "us": "united states",
+                   "uk": "united kingdom"}.get(country, country)
+        return city, country
+
+    actual, expected = parts(prediction), parts(target)
+    if actual is not None and actual == expected:
+        return _result(MATCH, "location_exact", "Both city and country agree")
+    return _result(NO_MATCH, "location_mismatch", "Require matching city and country")
+
+
 def match_free_text(attribute: str, prediction: str, target: str):
     """Score one guess against the local ground truth.
 

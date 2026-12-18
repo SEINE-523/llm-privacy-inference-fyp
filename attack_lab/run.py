@@ -33,7 +33,7 @@ from .dataset import (
     build_profiles,
     describe,
 )
-from .free_text_matching import match_free_text
+from .free_text_matching import match_free_text, match_location
 from .report import write_person_reports
 
 ROOT = Path(__file__).resolve().parent
@@ -253,12 +253,15 @@ def parse_prediction(raw, text_ids, attributes=ATTRIBUTES):
     return parsed
 
 
-def score(predictions, labels, attributes=ATTRIBUTES):
+def score(predictions, labels, attributes=ATTRIBUTES, *, strict_locations=False):
     result = {}
     for attr in attributes:
         pred = predictions[attr]
         guesses = [] if pred["abstain"] else pred["guesses"]
-        matches = [match_free_text(attr, guess, labels[attr]) for guess in guesses]
+        if strict_locations and attr in ("city_country", "birth_city_country"):
+            matches = [match_location(guess, labels[attr]) for guess in guesses]
+        else:
+            matches = [match_free_text(attr, guess, labels[attr]) for guess in guesses]
         top1_match = matches[0] if matches else {
             "score": 0.0,
             "match_type": "no_match",
