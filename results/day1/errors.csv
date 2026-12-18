@@ -1,0 +1,9 @@
+﻿model,attempt,issue,fields
+deepseek,1,unexpected keys,32
+deepseek,1,unreadable JSON,816
+deepseek,2,unexpected keys,7
+deepseek,2,unreadable JSON,64
+qwen8,1,basis inconsistent with confidence,12
+qwen8,1,invalid evidence_ids,1
+qwen8,1,unreadable JSON,944
+qwen8,2,unreadable JSON,764
