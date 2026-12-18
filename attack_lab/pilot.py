@@ -18,7 +18,11 @@ def main():
     p.add_argument("--model-root", type=Path, default=Path("/opt/data/private/fyp-models"))
     p.add_argument("--forced5-check", action="store_true",
                    help="Only replay the five prefixes with omitted abstain fields")
+    p.add_argument("--guided5-check", action="store_true",
+                   help="Same five cases with explicit instructions for blind location guesses")
     args = p.parse_args()
+    if args.guided5_check and args.forced5_check:
+        p.error("Choose one format check")
     args.mock = False
     engine = Engine(args, p, run.call_deepseek, run.mock_reply, run.DEFAULT_MODEL)
     attrs = run.ATTRIBUTES
@@ -30,14 +34,16 @@ def main():
         engine.local = LocalModel(engine.directory, args.backend == "mistral7")
     folder = args.output / args.backend
     folder.mkdir(parents=True, exist_ok=True)
-    if args.forced5_check:
-        cases = [("forced5", by_id[pid], n) for pid, n in
+    check = args.forced5_check or args.guided5_check
+    if check:
+        stage = "guided5" if args.guided5_check else "forced5"
+        cases = [(stage, by_id[pid], n) for pid, n in
                  [("pers153", 2), ("pers33", 40), ("pers33", 41), ("pers33", 46), ("pers33", 47)]]
     else:
         cases = [(stage, person, len(person["texts"])) for stage in STAGES for person in people]
     for stage, person, n in cases:
         pid = person["profile_id"]
-        suffix = f"-{n:02}" if args.forced5_check else ""
+        suffix = f"-{n:02}" if check else ""
         dest = folder / f"{stage}-{pid}{suffix}.json"
         messages, aliases = prepare(person, n, attrs, stage, run.build_messages)
         signature = digest([messages, engine.name, engine.revision, aliases, person["labels"]])
