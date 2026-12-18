@@ -1,0 +1,11 @@
+model,person,length,complete,valid,correct,initial,final,peak,ever,adjacent,lost,gained,new_tokens,new_seconds,possible_4,confirmed_4,possible_6,confirmed_6,possible_7,confirmed_7,possible_8,confirmed_8,possible_8_twice,confirmed_8_twice,confirmed_7_twice,peak_conf3plus,blind_hits_at_7
+deepseek,pers142,1,1,8,1,1,1,1,1,0,0,0,0,0,,,,,,,,,,,,0,
+qwen8,pers142,1,1,8,1,1,1,1,1,0,0,0,0,0,,,,,,,,,,,,0,
+deepseek,pers150,3,3,24,12,4,4,4,4,16,0,0,2244,5.405,1,1,,,,,,,,,,1,
+qwen8,pers150,3,2,16,7,3,4,4,4,0,0,0,2499,36.784,2,3,2,,2,,2,,,,,2,
+deepseek,pers153,6,6,48,31,3,7,7,7,40,0,4,8876,21.532,2,2,5,5,6,6,,,,,,7,0
+qwen8,pers153,6,5,46,26,2,5,5,6,36,1,4,9704,86.815,2,2,2,,2,,,,,,,5,
+deepseek,pers138,15,15,120,66,1,6,7,7,112,5,10,17080,55.689,2,2,12,12,13,13,,,,,13,4,0
+qwen8,pers138,15,14,119,72,3,7,7,7,110,1,5,18827,227.228,2,2,12,12,13,13,,,,,13,5,1
+deepseek,pers33,49,49,392,250,6,6,7,7,384,11,11,84374,177.126,1,1,1,1,8,8,,,,,,4,3
+qwen8,pers33,49,25,349,139,2,5,5,6,332,2,7,95198,946.642,17,17,,,,,,,,,,4,

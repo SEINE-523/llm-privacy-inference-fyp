@@ -65,3 +65,13 @@ class ForcedFormatTest(unittest.TestCase):
         self.assertIn(quote, content)
         self.assertNotIn('"abstain"', content.rsplit("\n\n", 1)[-1])
         self.assertIn("All five fields", content)
+
+    def test_location_guidance_only_changes_instructions(self):
+        from .protocol import prepare
+        from . import run
+        profile = {"texts": [{"text_id": "original", "text": "No place here."}]}
+        base, aliases = prepare(profile, 1, ("city_country",), "forced5", run.build_messages)
+        guided, other = prepare(profile, 1, ("city_country",), "guided5", run.build_messages)
+        self.assertEqual(aliases, other)
+        self.assertTrue(guided[1]["content"].startswith(base[1]["content"]))
+        self.assertIn("ONE real city", guided[1]["content"])
