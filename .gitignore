@@ -23,3 +23,5 @@ desktop.ini
 
 # Local-only material: supervisor slides, scripts, study notes
 _local/
+/results/day1/raw/
+/results/day1/private/
